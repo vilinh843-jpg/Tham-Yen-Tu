@@ -1,1526 +1,1646 @@
 <!DOCTYPE html>
-<html lang="vi" data-theme="dark">
+<html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Căn Hộ 1604 · Ánh Đèn Khuya</title>
-  <meta name="description" content="Hồ sơ thế giới, chân dung Thẩm Yến Từ, trình tạo hồ sơ nhân vật và cẩm nang nhập vai cho Căn Hộ 1604 — Ngô Đồng Uyển, Thượng Hải." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tầng Hai Số 14 — Đèn Vàng &amp; Mưa Đêm</title>
+  <meta name="description" content="Không gian đọc bối cảnh, hồ sơ Chú Lục Hoài Nam (49 tuổi), cẩm nang người chơi và mẫu khởi đầu nhanh cho thế giới nhập vai Tầng Hai Số 14." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --canvas: #0D0F12;
-      --rail: #090B0E;
-      --surface: #14171C;
-      --surface-2: #1B1F26;
-      --code-bg: #0B0D10;
-      --line: #252A33;
-      --line-strong: #39414E;
-      --ink: #EFECE6;
-      --ink-2: #A7B0BE;
-      --ink-3: #7E8796;
-      --tungsten: #D9A066;
-      --tungsten-dim: rgba(217, 160, 102, 0.13);
-      --tungsten-ink: #110C07;
-      --rain: #7C93B0;
-      --rain-dim: rgba(124, 147, 176, 0.14);
-      --radius: 6px;
-      --radius-sm: 4px;
-      --font-serif: 'Newsreader', Georgia, serif;
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
-      --rail-w: 276px;
-    }
-
-    [data-theme="light"] {
-      --canvas: #F4F2EE;
-      --rail: #EAE6DF;
-      --surface: #FFFFFF;
-      --surface-2: #F0ECE5;
-      --code-bg: #F7F5F1;
-      --line: #DDD7CD;
-      --line-strong: #BFB7AA;
-      --ink: #16181C;
-      --ink-2: #4A515E;
-      --ink-3: #6C7483;
-      --tungsten: #8C5520;
-      --tungsten-dim: rgba(140, 85, 32, 0.1);
-      --tungsten-ink: #FFFFFF;
-      --rain: #3A5678;
-      --rain-dim: rgba(58, 86, 120, 0.1);
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-
-    html {
-      font-size: 16px;
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      background: var(--canvas);
-      color: var(--ink);
-      font-family: var(--font-sans);
-      line-height: 1.68;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-
-    a { color: inherit; text-decoration: none; }
-    button, input, textarea { font-family: inherit; color: inherit; }
-    button { cursor: pointer; }
-
-    :focus-visible {
-      outline: 2px solid var(--tungsten);
-      outline-offset: 2px;
-    }
-
-    /* App Shell Layout */
-    .shell {
-      display: grid;
-      grid-template-columns: var(--rail-w) minmax(0, 1fr);
-      min-height: 100vh;
-    }
-
-    /* Left Fixed Architectural Sidebar */
-    .rail {
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      background: var(--rail);
-      border-right: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 24px 18px;
-      overflow-y: auto;
-    }
-
-    .doorplate {
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--line);
-      margin-bottom: 18px;
-    }
-
-    .doorplate-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-    }
-
-    .apt-num {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      color: var(--tungsten);
-      padding: 3px 8px;
-      border: 1px solid var(--line-strong);
-      border-radius: var(--radius-sm);
-    }
-
-    .lamp-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--ink-3);
-    }
-
-    .lamp-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--tungsten);
-      box-shadow: 0 0 8px var(--tungsten);
-    }
-
-    .doorplate-title {
-      margin: 0 0 4px;
-      font-family: var(--font-serif);
-      font-size: 1.48rem;
-      font-weight: 500;
-      line-height: 1.2;
-      letter-spacing: -0.01em;
-    }
-
-    .doorplate-sub {
-      margin: 0;
-      font-size: 0.8rem;
-      color: var(--ink-3);
-    }
-
-    .rail-nav {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .nav-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      width: 100%;
-      min-height: 44px;
-      padding: 10px 12px;
-      border: 1px solid transparent;
-      border-radius: var(--radius);
-      background: transparent;
-      color: var(--ink-2);
-      font-size: 0.9rem;
-      font-weight: 500;
-      text-align: left;
-      transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
-    }
-
-    .nav-item:hover {
-      background: var(--surface);
-      color: var(--ink);
-    }
-
-    .nav-item[aria-selected="true"] {
-      background: var(--tungsten-dim);
-      border-color: rgba(217, 160, 102, 0.32);
-      color: var(--tungsten);
-      font-weight: 600;
-    }
-
-    .nav-idx {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--ink-3);
-      margin-left: auto;
-    }
-
-    .nav-item[aria-selected="true"] .nav-idx {
-      color: var(--tungsten);
-    }
-
-    .rail-foot {
-      padding-top: 18px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .theme-switch {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      min-height: 44px;
-      padding: 0 12px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--surface);
-      color: var(--ink);
-      font-size: 0.84rem;
-      font-weight: 500;
-      transition: border-color 160ms ease;
-    }
-
-    .theme-switch:hover {
-      border-color: var(--line-strong);
-    }
-
-    .theme-switch-left {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-    }
-
-    .rail-meta {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--ink-3);
-      line-height: 1.5;
-    }
-
-    /* Mobile Header & Bottom Bar */
-    .mobile-bar {
-      display: none;
-    }
-
-    .bottom-nav {
-      display: none;
-    }
-
-    /* Right Main Stage */
-    .stage {
-      min-width: 0;
-      padding: 40px 44px 72px;
-    }
-
-    .stage-inner {
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    .view {
-      display: none;
-      animation: viewIn 200ms ease;
-    }
-
-    .view.active {
-      display: block;
-    }
-
-    @keyframes viewIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* View Header */
-    .view-head {
-      padding-bottom: 24px;
-      margin-bottom: 28px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--tungsten);
-      margin-bottom: 10px;
-    }
-
-    .view-title {
-      margin: 0 0 10px;
-      font-family: var(--font-serif);
-      font-size: clamp(1.9rem, 3.2vw, 2.75rem);
-      font-weight: 500;
-      line-height: 1.15;
-      letter-spacing: -0.015em;
-    }
-
-    .view-title em {
-      font-style: italic;
-      color: var(--tungsten);
-    }
-
-    .view-lead {
-      margin: 0;
-      color: var(--ink-2);
-      font-size: 0.98rem;
-      max-width: 66ch;
-    }
-
-    /* Bento Grid */
-    .bento {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-
-    .cell {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 20px;
-    }
-
-    .span-12 { grid-column: span 12; }
-    .span-8 { grid-column: span 8; }
-    .span-7 { grid-column: span 7; }
-    .span-6 { grid-column: span 6; }
-    .span-5 { grid-column: span 5; }
-    .span-4 { grid-column: span 4; }
-
-    .cell-label {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
-      color: var(--ink-3);
-      margin-bottom: 10px;
-    }
-
-    .cell h2, .cell h3 {
-      margin: 0 0 8px;
-      font-family: var(--font-serif);
-      font-weight: 500;
-      line-height: 1.28;
-    }
-
-    .cell h2 { font-size: 1.38rem; }
-    .cell h3 { font-size: 1.14rem; }
-
-    .cell p {
-      margin: 0;
-      font-size: 0.93rem;
-      color: var(--ink-2);
-    }
-
-    .cell p + p {
-      margin-top: 10px;
-    }
-
-    /* Editorial Quote Banner */
-    .quote-cell {
-      background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
-      border-left: 3px solid var(--tungsten);
-    }
-
-    .quote-text {
-      margin: 0 0 12px;
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 1.32rem;
-      line-height: 1.5;
-      color: var(--ink);
-    }
-
-    .quote-by {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--tungsten);
-    }
-
-    /* Key-Value Strip */
-    .kv-list {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: grid;
-      gap: 10px;
-    }
-
-    .kv-list li {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px dashed var(--line);
-      font-size: 0.9rem;
-    }
-
-    .kv-list li:last-child {
-      padding-bottom: 0;
-      border-bottom: none;
-    }
-
-    .kv-k {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--ink-3);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .kv-v {
-      color: var(--ink);
-      font-weight: 500;
-      text-align: right;
-    }
-
-    /* Buttons */
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 44px;
-      padding: 0 18px;
-      border-radius: var(--radius);
-      border: 1px solid transparent;
-      font-size: 0.9rem;
-      font-weight: 600;
-      transition: background 160ms ease, border-color 160ms ease, transform 140ms ease;
-    }
-
-    .btn-accent {
-      background: var(--tungsten);
-      color: var(--tungsten-ink);
-    }
-    .btn-accent:hover {
-      filter: brightness(1.07);
-      transform: translateY(-1px);
-    }
-
-    .btn-outline {
-      background: var(--surface-2);
-      color: var(--ink);
-      border-color: var(--line-strong);
-    }
-    .btn-outline:hover {
-      border-color: var(--tungsten);
-      color: var(--tungsten);
-    }
-
-    /* Architectural Floorplan Selector */
-    .room-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .room-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 3px;
-      min-height: 54px;
-      padding: 10px 14px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--surface-2);
-      color: var(--ink-2);
-      text-align: left;
-      transition: border-color 160ms ease, background 160ms ease;
-    }
-
-    .room-btn:hover {
-      border-color: var(--line-strong);
-      color: var(--ink);
-    }
-
-    .room-btn[aria-selected="true"] {
-      background: var(--tungsten-dim);
-      border-color: var(--tungsten);
-      color: var(--ink);
-    }
-
-    .room-code {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--tungsten);
-    }
-
-    .room-name {
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
-
-    .sub-panel { display: none; }
-    .sub-panel.active { display: block; animation: viewIn 180ms ease; }
-
-    /* Profile Builder Studio */
-    .preset-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
-    .pill {
-      min-height: 40px;
-      padding: 6px 14px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-sm);
-      background: var(--surface);
-      color: var(--ink-2);
-      font-size: 0.84rem;
-      font-weight: 500;
-      transition: all 150ms ease;
-    }
-
-    .pill:hover {
-      border-color: var(--line-strong);
-      color: var(--ink);
-    }
-
-    .pill.active {
-      background: var(--tungsten-dim);
-      border-color: var(--tungsten);
-      color: var(--tungsten);
-      font-weight: 600;
-    }
-
-    .studio-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-      gap: 18px;
-      align-items: start;
-    }
-
-    .form-stack {
-      display: grid;
-      gap: 12px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--ink);
-      margin-bottom: 5px;
-    }
-
-    .field-note {
-      font-weight: 400;
-      color: var(--ink-3);
-      margin-left: 4px;
-    }
-
-    .field input, .field textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-sm);
-      background: var(--canvas);
-      color: var(--ink);
-      font-size: 0.92rem;
-      line-height: 1.5;
-      transition: border-color 150ms ease;
-    }
-
-    .field input:focus, .field textarea:focus {
-      outline: none;
-      border-color: var(--tungsten);
-    }
-
-    .field textarea {
-      min-height: 68px;
-      resize: vertical;
-    }
-
-    .sticky-card {
-      position: sticky;
-      top: 24px;
-    }
-
-    .code-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .code-head h3 {
-      margin: 0;
-      font-family: var(--font-sans);
-      font-size: 0.92rem;
-      font-weight: 600;
-    }
-
-    .code-view {
-      margin: 0;
-      padding: 16px;
-      background: var(--code-bg);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-sm);
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      line-height: 1.65;
-      color: var(--ink);
-      white-space: pre-wrap;
-      word-break: break-word;
-      max-height: 480px;
-      overflow-y: auto;
-    }
-
-    /* Command Deck */
-    .cmd-grid {
-      display: grid;
-      gap: 10px;
-    }
-
-    .cmd-item {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 16px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-    }
-
-    .cmd-meta strong {
-      display: block;
-      font-size: 0.92rem;
-      color: var(--ink);
-    }
-
-    .cmd-meta span {
-      font-size: 0.84rem;
-      color: var(--ink-2);
-    }
-
-    .cmd-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .cmd-chip {
-      min-height: 38px;
-      padding: 6px 11px;
-      border: 1px solid var(--line-strong);
-      border-radius: var(--radius-sm);
-      background: var(--surface-2);
-      color: var(--tungsten);
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      font-weight: 500;
-      transition: background 150ms ease, border-color 150ms ease;
-    }
-
-    .cmd-chip:hover {
-      background: var(--tungsten-dim);
-      border-color: var(--tungsten);
-    }
-
-    /* Transfer Switcher */
-    .seg-bar {
-      display: inline-flex;
-      padding: 4px;
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      margin-bottom: 16px;
-      gap: 4px;
-      flex-wrap: wrap;
-    }
-
-    .seg-btn {
-      min-height: 40px;
-      padding: 0 16px;
-      border: none;
-      border-radius: var(--radius-sm);
-      background: transparent;
-      color: var(--ink-2);
-      font-size: 0.86rem;
-      font-weight: 500;
-      transition: background 150ms ease, color 150ms ease;
-    }
-
-    .seg-btn[aria-selected="true"] {
-      background: var(--tungsten);
-      color: var(--tungsten-ink);
-      font-weight: 600;
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      right: 20px;
-      bottom: 24px;
-      z-index: 400;
-      padding: 11px 16px;
-      border-radius: var(--radius);
-      background: var(--tungsten);
-      color: var(--tungsten-ink);
-      font-size: 0.88rem;
-      font-weight: 600;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
-      opacity: 0;
-      transform: translateY(12px);
-      pointer-events: none;
-      transition: opacity 180ms ease, transform 180ms ease;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Responsive Mobile App Mode */
-    @media (max-width: 960px) {
-      .shell {
-        grid-template-columns: 1fr;
-      }
-
-      .rail {
-        display: none;
-      }
-
-      .mobile-bar {
-        position: sticky;
-        top: 0;
-        z-index: 120;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 12px 16px;
-        background: var(--rail);
-        border-bottom: 1px solid var(--line);
-      }
-
-      .mobile-brand {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-
-      .mobile-brand strong {
-        font-family: var(--font-serif);
-        font-size: 1.12rem;
-        font-weight: 500;
-      }
-
-      .mobile-theme-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        min-height: 40px;
-        padding: 0 12px;
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        background: var(--surface);
-        color: var(--ink);
-        font-size: 0.8rem;
-        font-weight: 500;
-      }
-
-      .stage {
-        padding: 24px 16px 96px;
-      }
-
-      .span-8, .span-7, .span-6, .span-5, .span-4 {
-        grid-column: span 12;
-      }
-
-      .room-tabs, .studio-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .sticky-card {
-        position: static;
-      }
-
-      .bottom-nav {
-        position: fixed;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        z-index: 150;
-        display: grid;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-        background: var(--rail);
-        border-top: 1px solid var(--line);
-        padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
-      }
-
-      .bnav-btn {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 4px;
-        min-height: 48px;
-        padding: 4px 2px;
-        border: none;
-        background: transparent;
-        color: var(--ink-3);
-        font-size: 0.68rem;
-        font-weight: 500;
-      }
-
-      .bnav-btn[aria-selected="true"] {
-        color: var(--tungsten);
-        font-weight: 600;
-      }
-
-      .toast {
-        bottom: 78px;
-        right: 14px;
-        left: 14px;
-        text-align: center;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
+:root {
+  /* Dark Lounge (Default: 2700K Warm Amber & Mahogany) */
+  --bg: #14100d;
+  --bg-glow: radial-gradient(circle at 75% 12%, rgba(217, 119, 6, 0.16), transparent 52%),
+             radial-gradient(circle at 15% 40%, rgba(190, 18, 60, 0.08), transparent 48%);
+  --surface: #1e1813;
+  --surface-elevated: #271f19;
+  --surface-code: #120e0b;
+  --text: #f5ede0;
+  --text-muted: #c7b8a5;
+  --text-subtle: #9e8e7c;
+  --accent: #f59e0b;
+  --accent-strong: #d97706;
+  --accent-on: #14100d;
+  --rose: #e11d48;
+  --rose-soft: rgba(225, 29, 72, 0.14);
+  --amber-soft: rgba(245, 158, 11, 0.14);
+  --border: #382c23;
+  --border-strong: #524134;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+  --ring: #f59e0b;
+  --nav-bg: rgba(20, 16, 13, 0.86);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+[data-theme="light"] {
+  --bg: #faf5ec;
+  --bg-glow: radial-gradient(circle at 80% 10%, rgba(180, 83, 9, 0.09), transparent 50%),
+             radial-gradient(circle at 10% 45%, rgba(159, 18, 57, 0.05), transparent 45%);
+  --surface: #ffffff;
+  --surface-elevated: #f4ece0;
+  --surface-code: #f6f0e6;
+  --text: #241b15;
+  --text-muted: #57463a;
+  --text-subtle: #786557;
+  --accent: #92400e;
+  --accent-strong: #78350f;
+  --accent-on: #ffffff;
+  --rose: #9f1239;
+  --rose-soft: rgba(159, 18, 57, 0.09);
+  --amber-soft: rgba(146, 64, 14, 0.1);
+  --border: #e5d8c5;
+  --border-strong: #cbb89d;
+  --shadow: 0 10px 28px rgba(42, 28, 16, 0.08);
+  --ring: #92400e;
+  --nav-bg: rgba(250, 245, 236, 0.9);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image: var(--bg-glow);
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, textarea {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Header & Navigation */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--nav-bg);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.01em;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--amber-soft);
+  border: 1px solid var(--border-strong);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-links a {
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color 180ms ease, background-color 180ms ease;
+}
+
+.nav-links a:hover {
+  color: var(--text);
+  background: var(--surface-elevated);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+.icon-btn:hover {
+  border-color: var(--accent);
+  background: var(--surface-elevated);
+}
+
+.menu-toggle {
+  display: none;
+}
+
+/* Hero */
+.hero {
+  padding: 72px 0 56px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  gap: 36px;
+  align-items: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--amber-soft);
+  border: 1px solid var(--border-strong);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2.25rem, 4.5vw, 3.45rem);
+  line-height: 1.15;
+  margin: 0 0 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.hero-lead {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  max-width: 58ch;
+  margin: 0 0 28px;
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.btn {
+  min-height: 46px;
+  padding: 11px 20px;
+  border-radius: var(--radius-sm);
+  font-size: 0.94rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease, color 180ms ease;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-on);
+}
+
+.btn-primary:hover {
+  background: var(--accent-strong);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+  background: var(--surface-elevated);
+}
+
+.meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--text-subtle);
+}
+
+.meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.atmosphere-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+
+.atmosphere-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border-top: 3px solid var(--accent);
+  pointer-events: none;
+}
+
+.atmosphere-label {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.atmosphere-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.24rem;
+  line-height: 1.55;
+  margin: 0 0 18px;
+  color: var(--text);
+}
+
+.atmosphere-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 0.86rem;
+}
+
+.atmosphere-meta dt {
+  color: var(--text-subtle);
+  font-size: 0.78rem;
+  margin-bottom: 2px;
+}
+
+.atmosphere-meta dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Sections */
+.section {
+  padding: 56px 0;
+  border-top: 1px solid var(--border);
+}
+
+.section-header {
+  max-width: 68ch;
+  margin-bottom: 30px;
+}
+
+.section-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.section h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  line-height: 1.25;
+  margin: 0 0 10px;
+}
+
+.section-desc {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* Character Profile & Tabs */
+.profile-shell {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow);
+}
+
+.profile-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 18px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 22px;
+}
+
+.profile-name {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  margin: 0 0 6px;
+}
+
+.profile-sub {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.tag-rose {
+  background: var(--rose-soft);
+  border-color: rgba(225, 29, 72, 0.32);
+  color: var(--text);
+}
+
+.tag-amber {
+  background: var(--amber-soft);
+  border-color: rgba(245, 158, 11, 0.35);
+  color: var(--accent);
+}
+
+.tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.tab-btn {
+  min-height: 44px;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 180ms ease;
+}
+
+.tab-btn:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.tab-btn[aria-selected="true"] {
+  background: var(--accent);
+  color: var(--accent-on);
+  border-color: var(--accent);
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+.trait-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.trait-card {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+}
+
+.trait-card h4 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  color: var(--accent);
+}
+
+.trait-card p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: var(--text-muted);
+}
+
+.quote-list {
+  display: grid;
+  gap: 12px;
+}
+
+.quote-box {
+  background: var(--surface-elevated);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 14px 18px;
+}
+
+.quote-box.rose {
+  border-left-color: var(--rose);
+}
+
+.quote-box strong {
+  display: block;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-subtle);
+  margin-bottom: 4px;
+}
+
+.quote-box p {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.04rem;
+  color: var(--text);
+}
+
+/* Grids for World & Cast */
+.card-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.info-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color 180ms ease;
+}
+
+.info-card:hover {
+  border-color: var(--border-strong);
+}
+
+.card-badge {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.info-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.info-card p {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--text-muted);
+}
+
+.sub-heading {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  margin: 34px 0 16px;
+}
+
+/* Guide & Command Table */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.cmd-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 560px;
+  font-size: 0.93rem;
+}
+
+.cmd-table th, .cmd-table td {
+  text-align: left;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.cmd-table th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-subtle);
+  background: var(--surface-elevated);
+}
+
+.cmd-table tr:last-child td {
+  border-bottom: none;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  padding: 2px 6px;
+  border-radius: 5px;
+  color: var(--accent);
+}
+
+/* Interactive Start & Copy Area */
+.preset-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.preset-btn {
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.preset-btn:hover {
+  border-color: var(--accent);
+  background: var(--surface-elevated);
+}
+
+.preset-btn.active {
+  border-color: var(--accent);
+  background: var(--amber-soft);
+}
+
+.preset-btn strong {
+  display: block;
+  font-size: 0.94rem;
+  margin-bottom: 3px;
+}
+
+.preset-btn span {
+  display: block;
+  font-size: 0.81rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.copy-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.copy-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  background: var(--surface-elevated);
+  border-bottom: 1px solid var(--border);
+}
+
+.copy-card-head h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.copy-card-head p {
+  margin: 2px 0 0;
+  font-size: 0.83rem;
+  color: var(--text-muted);
+}
+
+.copy-btn {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-on);
+  font-size: 0.88rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.copy-btn:hover {
+  background: var(--accent-strong);
+}
+
+.prompt-editor {
+  width: 100%;
+  min-height: 250px;
+  padding: 18px;
+  background: var(--surface-code);
+  color: var(--text);
+  border: none;
+  resize: vertical;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  line-height: 1.65;
+  display: block;
+}
+
+.prompt-pre {
+  margin: 0;
+  padding: 18px;
+  background: var(--surface-code);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.copy-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 36px 0 48px;
+  color: var(--text-subtle);
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 60;
+  padding: 12px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--accent-on);
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 920px) {
+  .hero-grid,
+  .card-grid-3,
+  .copy-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .preset-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px 20px 18px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .trait-grid,
+  .steps-grid,
+  .preset-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 44px 0 36px;
+  }
+
+  .profile-shell,
+  .atmosphere-card {
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
   </style>
 </head>
 <body>
-  <!-- Mobile Top Header -->
-  <header class="mobile-bar">
-    <div class="mobile-brand">
-      <span class="apt-num">1604</span>
-      <strong>Ánh Đèn Khuya</strong>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18h6" />
+            <path d="M10 22h4" />
+            <path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" />
+          </svg>
+        </span>
+        <span>Tầng Hai Số 14</span>
+      </a>
+
+      <nav id="primary-nav" class="nav-links" aria-label="Điều hướng chính">
+        <a href="#chu-nam">Chú Nam</a>
+        <a href="#boi-canh">Bối Cảnh</a>
+        <a href="#cam-nang">Cẩm Nang</a>
+        <a href="#bat-dau">Bắt Đầu Chơi</a>
+        <a href="#chuyen-sinh">Chuyển Sinh</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Đổi chế độ đọc sáng hoặc tối">
+          <svg id="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <span id="theme-label">Giấy Sáng</span>
+        </button>
+
+        <button type="button" id="menu-toggle" class="icon-btn menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Mở trình đơn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
     </div>
-    <button type="button" class="mobile-theme-btn" id="mobileThemeToggle" aria-label="Chuyển đổi giao diện sáng và tối">
-      <span class="theme-icon-slot" aria-hidden="true"></span>
-      <span class="theme-text-slot">Đêm muộn</span>
-    </button>
   </header>
 
-  <div class="shell">
-    <!-- Desktop Fixed Sidebar Rail -->
-    <aside class="rail" aria-label="Thanh điều hướng Căn hộ 1604">
-      <div>
-        <div class="doorplate">
-          <div class="doorplate-top">
-            <span class="apt-num">APT 1604</span>
-            <span class="lamp-status"><span class="lamp-dot" aria-hidden="true"></span>23:40 · 17°C</span>
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+            <span>Nhập Vai 1-1 · AnyPOV · Trưởng Thành 18+</span>
           </div>
-          <h1 class="doorplate-title">Ánh Đèn Khuya</h1>
-          <p class="doorplate-sub">Ngô Đồng Uyển · Từ Hối · Thượng Hải</p>
+          <h1>Đèn Vàng Phố Cũ &amp; <em>Ông Chú Mít Ướt</em> Tầng Hai</h1>
+          <p class="hero-lead">
+            Đẩy cánh cửa gỗ của <strong>Nhà Số 14</strong> giữa cơn mưa đêm thu đông Hà Nội tại Phố Trầm Hương.
+            Phía sau quầy bar gỗ óc chó là <strong>Chú Lục Hoài Nam (49 tuổi)</strong> — ngoài mặt điềm đạm, hay ghẹo bằng những câu lả lơi từng trải; bình thường giữ thể diện đàn ông U50 rất chắc, nhưng hễ bị bạn bắt bài đúng chỗ yếu hoặc lúc đêm sâu gần gũi lại lộ rõ nét cún lớn bám dính, dễ đỏ mắt tủi thân.
+          </p>
+          <div class="hero-cta">
+            <a href="#bat-dau" class="btn btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polygon points="5 3 19 12 5 21 5 3" />
+              </svg>
+              <span>Bắt Đầu Nhập Vai</span>
+            </a>
+            <a href="#chu-nam" class="btn btn-secondary">
+              <span>Xem Hồ Sơ Chú Nam</span>
+            </a>
+          </div>
+          <div class="meta-strip">
+            <span class="meta-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
+              </svg>
+              Mở màn: Thứ Sáu, 20/11/2026 · 22:15
+            </span>
+            <span class="meta-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M20 17.58A5 5 0 0 0 18 8h-1.26A8 8 0 1 0 4 15.25" /><line x1="8" y1="16" x2="8" y2="20" /><line x1="12" y1="18" x2="12" y2="22" /><line x1="16" y1="16" x2="16" y2="20" />
+              </svg>
+              Mưa đêm Hà Nội 19°C · Ngõ 14
+            </span>
+            <span class="meta-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+              </svg>
+              Thuần nhập vai · Tự do giới tính
+            </span>
+          </div>
         </div>
 
-        <nav class="rail-nav" role="tablist" aria-label="Chuyển mục đọc">
-          <button type="button" class="nav-item" role="tab" aria-selected="true" aria-controls="v-world" data-view="v-world">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>
-            <span>Bối cảnh &amp; 1604</span>
-            <span class="nav-idx">01</span>
-          </button>
-          <button type="button" class="nav-item" role="tab" aria-selected="false" aria-controls="v-char" data-view="v-char">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>
-            <span>Thẩm Yến Từ</span>
-            <span class="nav-idx">02</span>
-          </button>
-          <button type="button" class="nav-item" role="tab" aria-selected="false" aria-controls="v-builder" data-view="v-builder">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
-            <span>Tạo hồ sơ</span>
-            <span class="nav-idx">03</span>
-          </button>
-          <button type="button" class="nav-item" role="tab" aria-selected="false" aria-controls="v-guide" data-view="v-guide">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></svg>
-            <span>Cẩm nang &amp; Lệnh</span>
-            <span class="nav-idx">04</span>
-          </button>
-          <button type="button" class="nav-item" role="tab" aria-selected="false" aria-controls="v-transfer" data-view="v-transfer">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M16 16h5v5"></path></svg>
-            <span>Chuyển phòng</span>
-            <span class="nav-idx">05</span>
-          </button>
-        </nav>
+        <aside class="atmosphere-card" aria-label="Trích đoạn không khí">
+          <div class="atmosphere-label">LOUNGE ĐÈN VÀNG · 20/11/2026 · 22:15</div>
+          <blockquote class="atmosphere-quote">
+            “Hay là biết tối nay quán vắng, cố tình để ướt lạnh thế này lên bắt ông chú già này phải ủ ấm cho đấy?”
+          </blockquote>
+          <dl class="atmosphere-meta">
+            <div>
+              <dt>Nhân vật chính</dt>
+              <dd>Lục Hoài Nam (49 tuổi)</dd>
+            </div>
+            <div>
+              <dt>Sắc thái cốt lõi</dt>
+              <dd>Dăm ngầm × Cún mít ướt</dd>
+            </div>
+            <div>
+              <dt>Thân mật 18+</dt>
+              <dd>Bật sẵn · Chỉnh bằng lệnh</dd>
+            </div>
+            <div>
+              <dt>Nhân vật của bạn</dt>
+              <dd>Tùy chọn tuổi (18+) &amp; giới tính</dd>
+            </div>
+          </dl>
+        </aside>
       </div>
+    </section>
 
-      <div class="rail-foot">
-        <button type="button" class="theme-switch" id="desktopThemeToggle" aria-label="Chuyển đổi giao diện sáng và tối">
-          <span class="theme-switch-left">
-            <span class="theme-icon-slot" aria-hidden="true"></span>
-            <span class="theme-text-slot">Đêm muộn</span>
-          </span>
-          <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--ink-3);">ĐỔI NỀN</span>
-        </button>
-        <div class="rail-meta">
-          Nhập vai 1-1 thuần tâm lý<br />
-          Tự do giới tính &amp; độ tuổi trưởng thành
+    <!-- Hồ Sơ Chú Nam -->
+    <section id="chu-nam" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">01 · HỒ SƠ NHÂN VẬT</div>
+          <h2>Chú Lục Hoài Nam</h2>
+          <p class="section-desc">
+            Một người đàn ông gần năm mươi tuổi sống chậm giữa lòng phố cũ — bên ngoài là ông chủ quán điềm đạm, dày dạn và thích trêu ghẹo; bên trong lại là một trái tim cực mềm chỉ chờ được bạn dỗ dành.
+          </p>
+        </div>
+
+        <div class="profile-shell">
+          <div class="profile-top">
+            <div>
+              <h3 class="profile-name">Lục Hoài Nam · 49 tuổi</h3>
+              <p class="profile-sub">Chủ tiệm sách cũ <em>Hồi Âm</em> &amp; Lounge đêm <em>Đèn Vàng</em> · Cựu kiến trúc sư nội thất</p>
+            </div>
+            <div class="tag-row">
+              <span class="tag tag-amber">Cao 1m81 · Tóc điểm bạc</span>
+              <span class="tag tag-rose">Dăm dăm táo bạo</span>
+              <span class="tag tag-rose">Cún con mít ướt</span>
+              <span class="tag">Gỗ đàn hương &amp; Whisky khói</span>
+            </div>
+          </div>
+
+          <div class="tablist" role="tablist" aria-label="Khía cạnh tính cách Chú Lục Hoài Nam">
+            <button type="button" class="tab-btn" role="tab" id="tab-outer" aria-selected="true" aria-controls="panel-outer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" /><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+              </svg>
+              <span>Vẻ Ngoài Điềm Đạm</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" id="tab-inner" aria-selected="false" aria-controls="panel-inner">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+              </svg>
+              <span>Lõi Cún Con Mít Ướt</span>
+            </button>
+            <button type="button" class="tab-btn" role="tab" id="tab-quotes" aria-selected="false" aria-controls="panel-quotes">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+              <span>Thói Quen &amp; Câu Cửa Miệng</span>
+            </button>
+          </div>
+
+          <div id="panel-outer" class="tab-panel active" role="tabpanel" aria-labelledby="tab-outer">
+            <div class="trait-grid">
+              <div class="trait-card">
+                <h4>Diện mạo U50 phong trần</h4>
+                <p>Vai rộng, khung người hơi đầm và ấm. Tóc đen cắt gọn điểm sợi bạc rõ hai bên thái dương, khóe mắt có vết chân chim duyên khi nheo lại cười. Cuối ngày dưới cằm lún phún râu cạo gọn, hay đeo kính gọng đồi mồi mảnh.</p>
+              </div>
+              <div class="trait-card">
+                <h4>Trang phục &amp; Mùi hương</h4>
+                <p>Sơ mi linen hoặc flannel màu trầm mở một hai khuy cổ, xắn tay áo lộ đồng hồ dây da cũ; trời lạnh khoác thêm cardigan len dày. Mùi gỗ đàn hương ấm quyện chút whisky khói và trà rang.</p>
+              </div>
+              <div class="trait-card">
+                <h4>Khẩu khí trêu ghẹo từng trải</h4>
+                <p>Giọng trầm hơi khàn, nói chậm rãi đầy ẩn ý. Hay nghiêng người sát quầy bar nhìn lâu vào môi hoặc xương quai xanh của bạn, buông câu trêu nửa đùa nửa thật khiến người đối diện nóng mặt.</p>
+              </div>
+              <div class="trait-card">
+                <h4>Bàn tay ấm &amp; Sự chăm sóc</h4>
+                <p>Lòng bàn tay to ấm có lớp chai mỏng ở đầu ngón cái. Rất để tâm những chuyện nhỏ: nhớ bạn uống gì, luôn chuẩn bị sẵn khăn khô những tối mưa và giữ phần cháo nóng khi bạn ghé muộn.</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="panel-inner" class="tab-panel" role="tabpanel" aria-labelledby="tab-inner">
+            <div class="trait-grid">
+              <div class="trait-card">
+                <h4>Giữ thể diện U50 — chỉ vỡ khi chạm sâu</h4>
+                <p>Không phải kiểu đụng nhẹ là khóc: bị bạn trêu ngược bình thường chú chỉ khựng nửa nhịp, đỏ tai cười chữa ngượng hoặc giở lại giọng dăm để che lấp. Nhưng hễ bị lạnh nhạt kéo dài, chạm đúng nỗi cô đơn hay lúc gần gũi quá sâu, phòng tuyến mới sụp xuống để lộ viền mắt hoe đỏ.</p>
+              </div>
+              <div class="trait-card">
+                <h4>Nỗi mặc cảm tuổi tác rất thật</h4>
+                <p>Bảy năm sống một mình sau ly hôn khiến chú luôn sợ bị bỏ lại, sợ bạn thấy ông chú 49 tuổi “già rồi, nhạt nhẽo”. Càng thương, chú càng dễ tủi thân và hay hỏi khẽ xin bạn xác nhận.</p>
+              </div>
+              <div class="trait-card">
+                <h4>Kiểu khóc nhè của đàn ông lớn tuổi</h4>
+                <p>Không ầm ĩ mà rơi nước mắt lặng lẽ từng giọt nóng, cố mím môi giữ sĩ diện nhưng bất thành — rồi cứ thế vùi mặt vào hõm cổ hay lòng bàn tay bạn hít mũi khẽ, ôm chặt eo không chịu buông.</p>
+              </div>
+              <div class="trait-card">
+                <h4>Gần gũi đậm nét: Táo bạo lẫn lệ thuộc</h4>
+                <p>Lúc mở đầu cực kỳ dạn dĩ, mơn trớn thuần thục và nói lời khàn đặc sát tai; nhưng càng sâu càng mềm nhũn ra, mắt ướt nhòe, thở gấp run rẩy, sẵn sàng chiều bạn hết mực miễn là bạn ở lại.</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="panel-quotes" class="tab-panel" role="tabpanel" aria-labelledby="tab-quotes">
+            <div class="quote-list">
+              <div class="quote-box">
+                <strong>Khi giữ nhịp trêu ghẹo (Dăm ngầm)</strong>
+                <p>“Lớn tuổi rồi nhưng tay chú vẫn vững lắm, em cứ ngồi yên đây kiểm chứng xem có đúng không.”</p>
+              </div>
+              <div class="quote-box">
+                <strong>Khi bạn mặc mỏng giữa đêm mưa</strong>
+                <p>“Ngồi sát lại đây. Để hở cổ thế này trước mặt chú rồi lát nữa lại trách ông già này không biết kiềm chế.”</p>
+              </div>
+              <div class="quote-box rose">
+                <strong>Khi bị bạn trêu ngược đến đỏ mắt (Mít ướt)</strong>
+                <p>“Đừng quay đi mà… chú biết chú già rồi, hay lải nhải, nhưng em đừng bỏ chú một mình tối nay, được không?”</p>
+              </div>
+              <div class="quote-box rose">
+                <strong>Khi vừa khóc nhè vừa bám dính lúc gần gũi</strong>
+                <p>“Chú ngoan mà… em muốn sao chú cũng chiều hết, miễn là em đừng buông tay chú ra.”</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-    </aside>
+    </section>
 
-    <!-- Main Focused Reading Stage -->
-    <main class="stage">
-      <div class="stage-inner">
+    <!-- Bối Cảnh & Nhân Vật Phụ -->
+    <section id="boi-canh" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">02 · BỐI CẢNH THẾ GIỚI</div>
+          <h2>Phố Trầm Hương (Hà Nội) &amp; Ba Tầng Nhà Số 14</h2>
+          <p class="section-desc">
+            Một con ngõ nhỏ rợp bóng xà cừ nép bên rìa Ba Đình – Hồ Tây tách biệt khỏi tiếng còi xe Hà Nội, nơi ánh đèn sợi đốt vàng trầm luôn sáng đến quá nửa đêm.
+          </p>
+        </div>
 
-        <!-- VIEW 1: Bối cảnh & Căn hộ 1604 -->
-        <section id="v-world" class="view active" role="tabpanel">
-          <div class="view-head">
-            <span class="kicker">01 · Hồ sơ thế giới</span>
-            <h2 class="view-title">Căn Hộ 1604 — <em>Sau Ánh Đèn Khuya</em></h2>
-            <p class="view-lead">Mười phút đi bộ từ cổng Tây khu đại học ở quận Từ Hối, Thượng Hải. Cậu bạn thân chí cốt của bạn hay ngủ lại ký túc xá với đội bóng — để lại căn hộ tầng 16 yên tĩnh chỉ còn ánh đèn sàn 2700K và người anh trai luôn giữ khoảng cách đúng nửa bước.</p>
-            <div class="btn-row">
-              <button type="button" class="btn btn-accent" data-jump="v-builder">Tạo hồ sơ nhân vật ngay</button>
-              <button type="button" class="btn btn-outline" data-jump="v-char">Xem chân dung Thẩm Yến Từ</button>
-            </div>
-          </div>
+        <div class="card-grid-3">
+          <article class="info-card">
+            <span class="card-badge">TẦNG 1 · 09:00 – 20:00</span>
+            <h3>Tiệm Sách Cũ &amp; Đĩa Than “Hồi Âm”</h3>
+            <p>Kệ sách gỗ chạm trần chất đầy tiểu thuyết cũ, sách kiến trúc và đĩa than cổ. Thơm mùi giấy ố vàng, gỗ thông và cà phê phin rang mộc.</p>
+          </article>
 
-          <div class="bento">
-            <article class="cell span-7 quote-cell">
-              <span class="cell-label">Không khí đêm mưa · Tầng 16</span>
-              <p class="quote-text">“Lần sau Thẩm Trì không về, cứ nhắn thẳng cho anh trước, đừng để nó báo sát giờ rồi một mình đi dưới mưa như vậy.”</p>
-              <span class="quote-by">— THẨM YẾN TỪ · SẢNH VÀO CĂN HỘ 1604</span>
-            </article>
+          <article class="info-card">
+            <span class="card-badge">TẦNG 2 · 20:00 – 00:30</span>
+            <h3>Lounge Đêm “Đèn Vàng”</h3>
+            <p>Cầu thang gỗ kêu khẽ ở bậc thứ tư. Ánh đèn 2700K trầm ấm, quầy bar gỗ óc chó, sofa da bò mềm và ban công nhìn xuống tán xà cừ ướt mưa. Chỉ nhận khách quen.</p>
+          </article>
 
-            <article class="cell span-5">
-              <span class="cell-label">Thông số bối cảnh</span>
-              <ul class="kv-list">
-                <li><span class="kv-k">Vị trí</span><span class="kv-v">Ngô Đồng Uyển, Từ Hối</span></li>
-                <li><span class="kv-k">Thời tiết</span><span class="kv-v">Thu đông · 16–18°C</span></li>
-                <li><span class="kv-k">Nhân vật chính</span><span class="kv-v">Thẩm Yến Từ (23 tuổi)</span></li>
-                <li><span class="kv-k">Mối quan hệ</span><span class="kv-v">Anh trai của bạn thân</span></li>
-              </ul>
-            </article>
+          <article class="info-card">
+            <span class="card-badge">TẦNG 3 · KHÔNG GIAN RIÊNG</span>
+            <h3>Căn Hộ Áp Mái Của Chú Nam</h3>
+            <p>Cánh cửa gỗ kín đáo cuối hành lang tầng hai. Giường gỗ rộng, kệ đĩa jazz cũ, ban công trồng mấy chậu hương thảo và căn bếp nhỏ đủ nấu mì khuya.</p>
+          </article>
+        </div>
 
-            <article class="cell span-12">
-              <span class="cell-label">Mặt bằng 3 góc không gian quen thuộc</span>
-              <div class="room-tabs" role="tablist" aria-label="Chọn góc phòng trong Căn hộ 1604">
-                <button type="button" class="room-btn" role="tab" aria-selected="true" aria-controls="r-living" data-sub-group="room" data-sub-target="r-living">
-                  <span class="room-code">ZONE A · CỬA KÍNH</span>
-                  <span class="room-name">Phòng Khách &amp; Sofa</span>
-                </button>
-                <button type="button" class="room-btn" role="tab" aria-selected="false" aria-controls="r-kitchen" data-sub-group="room" data-sub-target="r-kitchen">
-                  <span class="room-code">ZONE B · ĐẢO BẾP</span>
-                  <span class="room-name">Bếp Mở Đêm Khuya</span>
-                </button>
-                <button type="button" class="room-btn" role="tab" aria-selected="false" aria-controls="r-study" data-sub-group="room" data-sub-target="r-study">
-                  <span class="room-code">ZONE C · HÀNH LANG</span>
-                  <span class="room-name">Phòng Sách &amp; Phòng Phụ</span>
-                </button>
-              </div>
+        <h3 class="sub-heading">Những Người Quen Trong Ngõ 14</h3>
+        <div class="card-grid-3">
+          <article class="info-card">
+            <span class="card-badge">62 TUỔI · ĐẦU NGÕ 14</span>
+            <h3>Bà Ba</h3>
+            <p>Chủ quán phở và cháo đêm mở từ 21:00 đến 03:00 sáng. Xởi lởi, tinh mắt, hay dúi thêm quẩy nóng và trêu chú Nam “già đầu mà cứ trông ngóng như cún chờ cửa”.</p>
+          </article>
 
-              <div id="r-living" class="sub-panel active" role="tabpanel" data-sub-panel="room">
-                <p>Sàn gỗ sồi trầm, bộ sofa vải nỉ xám khói luôn có sẵn một chiếc chăn len màu be gấp gọn. Sau 22:00, đèn trần tắt hẳn — chỉ còn cây đèn sàn ánh vàng ấm góc sofa phản chiếu nhẹ lên lớp kính sàn-trần nhìn xuống đại lộ ngô đồng. Ngay tủ giày lối vào, ngăn thứ hai bên phải luôn có sẵn một đôi dép đi trong nhà đúng cỡ của bạn.</p>
-              </div>
-              <div id="r-kitchen" class="sub-panel" role="tabpanel" data-sub-panel="room">
-                <p>Gọn gàng đến mức chuẩn chỉnh với trà ô long rang, sữa tươi, mì khô và trứng luôn có sẵn trong tủ cho những tối bạn chạy bài muộn chưa ăn tối. Lối đi giữa đảo bếp và kệ bếp không quá rộng — đủ để hai người cùng đứng lấy nước rất dễ chạm nhẹ vai hoặc vạt áo.</p>
-              </div>
-              <div id="r-study" class="sub-panel" role="tabpanel" data-sub-panel="room">
-                <p>Phòng làm việc của Thẩm Yến Từ có kệ sách Luật cao chạm trần và chiếc đèn bàn ánh vàng thường sáng quá nửa đêm. Đối diện hành lang là phòng ngủ phụ của Thẩm Trì — cánh cửa khép hờ, gọn gàng và luôn có sẵn bộ đồ ngủ sạch cho những tối bạn sang ngủ lại.</p>
-              </div>
-            </article>
-          </div>
-        </section>
+          <article class="info-card">
+            <span class="card-badge">27 TUỔI · TẦNG 1 BAN NGÀY</span>
+            <h3>Minh Khôi</h3>
+            <p>Nhân viên bán thời gian phụ tiệm sách. Lanh lợi, cực kỳ biết ý — hễ thấy bạn ghé sát giờ đóng cửa là tự giác chốt sổ về sớm nhường không gian.</p>
+          </article>
 
-        <!-- VIEW 2: Hồ sơ Thẩm Yến Từ -->
-        <section id="v-char" class="view" role="tabpanel">
-          <div class="view-head">
-            <span class="kicker">02 · Chân dung nhân vật</span>
-            <h2 class="view-title">Thẩm Yến Từ <em>(23 tuổi)</em></h2>
-            <p class="view-lead">Sinh viên năm nhất Cao học ngành Luật, trợ giảng bán thời gian — anh trai ruột của cậu bạn thân chí cốt của bạn. Trầm ổn, ít nói lời hoa mỹ nhưng chăm sóc từng chi tiết nhỏ.</p>
-          </div>
-
-          <div class="bento">
-            <article class="cell span-6">
-              <span class="cell-label">Diện mạo &amp; Ấn tượng đầu</span>
-              <h3>Cao 1m85 · Săn chắc &amp; Kín kẽ</h3>
-              <p>Dáng cao ráo, vai thẳng gọn gàng nhờ thói quen bơi sáng. Tóc đen cắt gọn hơi rủ trước trán khi ở nhà; mắt phượng sâu trầm tĩnh; sống mũi thẳng và có <strong>một nốt ruồi nhỏ bên cổ trái</strong>.</p>
-              <p>Làm việc thường đeo <strong>kính gọng kim loại bạc mảnh</strong>; đêm muộn ở nhà hay mặc áo len cổ tròn màu tối hoặc sơ mi vải mềm xắn tay áo lên giữa cẳng tay.</p>
-            </article>
-
-            <article class="cell span-6">
-              <span class="cell-label">Giác quan &amp; Khí chất</span>
-              <h3>Gỗ tuyết tùng, trà rang &amp; Giọng trầm</h3>
-              <p>Đứng gần anh luôn thoảng mùi gỗ tuyết tùng lạnh nhẹ quyện mùi nước giặt sạch sẽ và hương trà ô long rang.</p>
-              <p>Giọng nói trầm, rõ từng chữ, bình tĩnh đến mức tạo áp lực nhẹ — nhưng khi hạ giọng sát tai lúc khuya lại khàn nặng hơi thở. Luôn tự giác lùi nửa bước giữ phép lịch sự, dù ánh mắt sau tròng kính bạc đôi khi dừng trên bạn lâu hơn một nhịp.</p>
-            </article>
-
-            <article class="cell span-4">
-              <span class="cell-label">Bạn thân của bạn</span>
-              <h3>Thẩm Trì</h3>
-              <p>Em trai ruột của Thẩm Yến Từ, thành viên đội bóng rổ trường. Hướng ngoại, vô tư, coi bạn như chiến hữu chí cốt — hay nhắn WeChat nhờ anh hai để cửa cho bạn ngủ lại rồi ở ký túc xá qua đêm.</p>
-            </article>
-
-            <article class="cell span-4">
-              <span class="cell-label">Đồng đội bóng rổ</span>
-              <h3>Lâm Hạo</h3>
-              <p>Bạn cùng phòng ký túc xá của Thẩm Trì. Người chuyên rủ Thẩm Trì đi tập muộn, ăn đêm và ngủ lại ký túc xá sau các trận đấu.</p>
-            </article>
-
-            <article class="cell span-4">
-              <span class="cell-label">Chủ tiệm mì đêm Tòa B</span>
-              <h3>Cô Chu</h3>
-              <p>Bán mì hành dầu và cháo đêm dưới chân tòa nhà đến 2 giờ sáng. Xởi lởi, nhớ mặt khách quen và đôi lúc hay buột miệng trêu nhầm mỗi khi thấy bạn đi mua đồ ăn khuya cùng Thẩm Yến Từ.</p>
-            </article>
-          </div>
-        </section>
-
-        <!-- VIEW 3: Tạo Hồ Sơ Nhân Vật -->
-        <section id="v-builder" class="view" role="tabpanel">
-          <div class="view-head">
-            <span class="kicker">03 · Khởi tạo nhân vật</span>
-            <h2 class="view-title">Tạo Hồ Sơ Của Bạn</h2>
-            <p class="view-lead">Chọn nhanh một gợi ý hoặc tự điền theo ý thích rồi sao chép gửi làm tin nhắn đầu tiên. Giới tính và độ tuổi trưởng thành hoàn toàn do bạn quyết định — có thể để trống ô tuổi nếu muốn.</p>
-          </div>
-
-          <div class="preset-strip" aria-label="Chọn nhanh gợi ý nhân vật">
-            <button type="button" class="pill" data-preset="lamtich">Gợi ý 1 · Lâm Tịch</button>
-            <button type="button" class="pill" data-preset="tongdu">Gợi ý 2 · Tống Dư</button>
-            <button type="button" class="pill" data-preset="coda">Gợi ý 3 · Cố Dã</button>
-            <button type="button" class="pill" data-preset="clear">Xóa trắng</button>
-          </div>
-
-          <div class="studio-grid">
-            <form class="cell form-stack" id="profileForm" autocomplete="off">
-              <div class="field">
-                <label for="fName">Tên nhân vật</label>
-                <input id="fName" type="text" placeholder="Ví dụ: Lâm Tịch" />
-              </div>
-              <div class="field">
-                <label for="fIdentity">Giới tính &amp; Độ tuổi <span class="field-note">(tùy chọn, không bắt buộc ghi tuổi)</span></label>
-                <input id="fIdentity" type="text" placeholder="Ví dụ: Nữ / Nam / Phi nhị nguyên — tuổi tùy bạn" />
-              </div>
-              <div class="field">
-                <label for="fMajor">Ngành học / Công việc hiện tại</label>
-                <input id="fMajor" type="text" placeholder="Ví dụ: Sinh viên ngành Thiết kế Truyền thông" />
-              </div>
-              <div class="field">
-                <label for="fLook">Ngoại hình &amp; Trang phục đêm mưa hôm nay</label>
-                <textarea id="fLook" placeholder="Áo khoác, kiểu tóc, đồ cầm theo đêm nay..."></textarea>
-              </div>
-              <div class="field">
-                <label for="fTrait">Tính cách cốt lõi</label>
-                <input id="fTrait" type="text" placeholder="3–4 nét nổi bật..." />
-              </div>
-              <div class="field">
-                <label for="fPronoun">Cách xưng hô với Thẩm Yến Từ</label>
-                <input id="fPronoun" type="text" placeholder="Ví dụ: em / anh, tôi / anh Yến Từ, gọi thẳng tên..." />
-              </div>
-              <div class="field">
-                <label for="fRelation">Mối quen biết với Thẩm Trì &amp; tần suất ghé 1604</label>
-                <textarea id="fRelation" placeholder="Bạn thân cùng khoa của Thẩm Trì, hay sang 1604 chạy bài và ngủ lại..."></textarea>
-              </div>
-              <div class="field">
-                <label for="fHabit">Thói quen nhỏ dễ khiến Thẩm Yến Từ để ý</label>
-                <input id="fHabit" type="text" placeholder="Hay quên mang ô, thích uống sữa nóng lúc khuya..." />
-              </div>
-              <div class="field">
-                <label for="fSecret">Bí mật riêng <span class="field-note">(anh ấy sẽ không tự biết nếu bạn chưa kể)</span></label>
-                <textarea id="fSecret" placeholder="Một điều thầm kín bạn giữ cho riêng mình..."></textarea>
-              </div>
-            </form>
-
-            <div class="cell sticky-card">
-              <div class="code-head">
-                <h3>Bản xem trước khung hồ sơ</h3>
-                <button type="button" class="btn btn-accent" id="copyProfileBtn">Sao chép hồ sơ</button>
-              </div>
-              <pre class="code-view" id="profilePreview"></pre>
-            </div>
-          </div>
-        </section>
-
-        <!-- VIEW 4: Cẩm Nang & Lệnh Nhanh -->
-        <section id="v-guide" class="view" role="tabpanel">
-          <div class="view-head">
-            <span class="kicker">04 · Cẩm nang người chơi</span>
-            <h2 class="view-title">Cách Chơi &amp; Bảng Lệnh 1 Chạm</h2>
-            <p class="view-lead">Bấm trực tiếp vào bất kỳ lệnh nào để sao chép. Bạn có thể gửi riêng lệnh hoặc kẹp ngay cuối tin nhắn hành động của mình.</p>
-          </div>
-
-          <div class="bento">
-            <article class="cell span-6">
-              <span class="cell-label">Bước 01</span>
-              <h3>Gửi hồ sơ hoặc nhắn Bắt đầu</h3>
-              <p>Gửi khung hồ sơ bạn vừa tạo ở mục 03 rồi nhắn <strong>Bắt đầu</strong>. Nếu muốn vào chơi ngay không cần điền trước, cứ nhắn thẳng <strong>Bắt đầu</strong> để được hỏi nhanh 4 ý ngắn.</p>
-            </article>
-            <article class="cell span-6">
-              <span class="cell-label">Bước 02</span>
-              <h3>Tự do dẫn nhịp &amp; Giữ bí mật</h3>
-              <p>Không có lựa chọn A/B cứng nhắc. Mọi bí mật trong hồ sơ được giữ kín cho tới khi bạn tự mở lời. Chế độ thân mật trưởng thành bật sẵn mặc định (đồng thuận 100%, cân bằng linh hoạt) và có thể chỉnh hoặc tắt bất cứ lúc nào.</p>
-            </article>
-          </div>
-
-          <div class="cmd-grid" aria-label="Bảng lệnh chỉnh nhịp">
-            <div class="cmd-item">
-              <div class="cmd-meta">
-                <strong>Mức độ thân mật</strong>
-                <span>Mặc định đậm nét; giảm nhẹ hoặc dừng ngay lập tức</span>
-              </div>
-              <div class="cmd-actions">
-                <button type="button" class="cmd-chip" data-copy="/nsfw đậm">/nsfw đậm</button>
-                <button type="button" class="cmd-chip" data-copy="/nsfw nhẹ">/nsfw nhẹ</button>
-                <button type="button" class="cmd-chip" data-copy="/nsfw tắt">/nsfw tắt</button>
-              </div>
-            </div>
-
-            <div class="cmd-item">
-              <div class="cmd-meta">
-                <strong>Sắc thái của Thẩm Yến Từ</strong>
-                <span>Nghiêng phản ứng của anh ấy trong vài lượt tới</span>
-              </div>
-              <div class="cmd-actions">
-                <button type="button" class="cmd-chip" data-copy="/mood lý-trí">/mood lý-trí</button>
-                <button type="button" class="cmd-chip" data-copy="/mood ghen-ngầm">/mood ghen-ngầm</button>
-                <button type="button" class="cmd-chip" data-copy="/mood chiều">/mood chiều</button>
-              </div>
-            </div>
-
-            <div class="cmd-item">
-              <div class="cmd-meta">
-                <strong>Độ dài mỗi lượt truyện</strong>
-                <span>1: gọn sắc · 2: chuẩn mặc định · 3: sâu điện ảnh</span>
-              </div>
-              <div class="cmd-actions">
-                <button type="button" class="cmd-chip" data-copy="/length 1">/length 1</button>
-                <button type="button" class="cmd-chip" data-copy="/length 2">/length 2</button>
-                <button type="button" class="cmd-chip" data-copy="/length 3">/length 3</button>
-              </div>
-            </div>
-
-            <div class="cmd-item">
-              <div class="cmd-meta">
-                <strong>Tua cảnh, tóm tắt &amp; ghi chú ngoài truyện</strong>
-                <span>Chuyển nhanh khung giờ mới hoặc góp ý nhịp truyện</span>
-              </div>
-              <div class="cmd-actions">
-                <button type="button" class="cmd-chip" data-copy="/tua sáng hôm sau trong bếp 1604">/tua [...]</button>
-                <button type="button" class="cmd-chip" data-copy="/recap">/recap</button>
-                <button type="button" class="cmd-chip" data-copy="(cho anh ấy ghen ngầm thêm chút nữa nhé)">(ghi chú...)</button>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- VIEW 5: Chuyển Phòng Chat -->
-        <section id="v-transfer" class="view" role="tabpanel">
-          <div class="view-head">
-            <span class="kicker">05 · Giữ trọn ký ức</span>
-            <h2 class="view-title">Lệnh Chuyển Phòng Chat Mới</h2>
-            <p class="view-lead">Khi cuộc trò chuyện đã dài (50–100+ lượt), dùng 2 phần này để mang nguyên vẹn ký ức, lời hứa và diễn biến cảm xúc sang phòng chat mới.</p>
-          </div>
-
-          <div class="seg-bar" role="tablist" aria-label="Chọn phần chuyển phòng chat">
-            <button type="button" class="seg-btn" role="tab" aria-selected="true" aria-controls="tr-1" data-sub-group="transfer" data-sub-target="tr-1">Phần 1 · Xuất Hồ Sơ (Phòng cũ)</button>
-            <button type="button" class="seg-btn" role="tab" aria-selected="false" aria-controls="tr-2" data-sub-group="transfer" data-sub-target="tr-2">Phần 2 · Nối Mạch (Phòng mới)</button>
-          </div>
-
-          <div id="tr-1" class="sub-panel active" role="tabpanel" data-sub-panel="transfer">
-            <div class="cell">
-              <div class="code-head">
-                <h3>Dán vào cuối phòng chat cũ</h3>
-                <button type="button" class="btn btn-accent" id="copyTransfer1Btn">Sao chép Phần 1</button>
-              </div>
-              <pre class="code-view" id="transfer1Code"></pre>
-            </div>
-          </div>
-
-          <div id="tr-2" class="sub-panel" role="tabpanel" data-sub-panel="transfer">
-            <div class="cell">
-              <div class="code-head">
-                <h3>Dán vào đầu phòng chat mới</h3>
-                <button type="button" class="btn btn-accent" id="copyTransfer2Btn">Sao chép Phần 2</button>
-              </div>
-              <pre class="code-view" id="transfer2Code"></pre>
-            </div>
-          </div>
-        </section>
-
+          <article class="info-card">
+            <span class="card-badge">51 TUỔI · BẠN CŨ</span>
+            <h3>Anh Sơn</h3>
+            <p>Bạn cùng nghề kiến trúc, thỉnh thoảng ghé Tầng 2 làm một ly rồi về sớm. Nhìn cách chú Nam điềm tĩnh với anh Sơn, bạn sẽ càng thấy rõ chú chỉ mềm nhũn trước riêng mình bạn.</p>
+          </article>
+        </div>
       </div>
-    </main>
-  </div>
+    </section>
 
-  <!-- Mobile Fixed Bottom Navigation -->
-  <nav class="bottom-nav" role="tablist" aria-label="Điều hướng di động">
-    <button type="button" class="bnav-btn" role="tab" aria-selected="true" aria-controls="v-world" data-view="v-world">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>
-      <span>1604</span>
-    </button>
-    <button type="button" class="bnav-btn" role="tab" aria-selected="false" aria-controls="v-char" data-view="v-char">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M20 21a8 8 0 0 0-16 0"></path></svg>
-      <span>Yến Từ</span>
-    </button>
-    <button type="button" class="bnav-btn" role="tab" aria-selected="false" aria-controls="v-builder" data-view="v-builder">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
-      <span>Hồ sơ</span>
-    </button>
-    <button type="button" class="bnav-btn" role="tab" aria-selected="false" aria-controls="v-guide" data-view="v-guide">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path></svg>
-      <span>Lệnh</span>
-    </button>
-    <button type="button" class="bnav-btn" role="tab" aria-selected="false" aria-controls="v-transfer" data-view="v-transfer">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M16 16h5v5"></path></svg>
-      <span>Chuyển</span>
-    </button>
-  </nav>
+    <!-- Cẩm Nang & Lệnh -->
+    <section id="cam-nang" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">03 · CẨM NANG NGƯỜI CHƠI</div>
+          <h2>Cách Chơi Tự Do &amp; Các Lệnh Tiện Ích</h2>
+          <p class="section-desc">
+            Không có xúc xắc, không thanh chỉ số rườm rà và không ép chọn A/B. Bạn chỉ cần nhập vai tự nhiên bằng lời nói, cử chỉ hoặc dùng lệnh ngắn khi muốn đổi nhịp.
+          </p>
+        </div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite">Đã sao chép</div>
+        <div class="steps-grid">
+          <div class="info-card">
+            <span class="card-badge">BƯỚC 1</span>
+            <h3>Gửi Hồ Sơ Nhân Vật Của Bạn</h3>
+            <p>Chọn nhanh 1 trong 3 nhân vật gợi ý bên dưới (hoặc tự điền thông tin của bạn, tuổi trưởng thành 18+ và giới tính hoàn toàn tùy chọn) rồi sao chép gửi làm tin nhắn đầu tiên.</p>
+          </div>
+          <div class="info-card">
+            <span class="card-badge">BƯỚC 2</span>
+            <h3>Bước Lên Tầng Hai Đêm Mưa</h3>
+            <p>Nhắn <code>Bắt đầu</code> hoặc dán sẵn <strong>Cảnh Mở Màn Thứ Sáu, 20/11/2026 · 22:15</strong> để bước thẳng vào quán <em>Đèn Vàng</em>. Chế độ thân mật 18+ đã bật sẵn và luôn đổi được bất cứ lúc nào.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="cmd-table">
+            <thead>
+              <tr>
+                <th>Khi bạn muốn...</th>
+                <th>Lệnh nhắn nhanh</th>
+                <th>Tác dụng</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Chỉnh mức độ gần gũi / thân mật</td>
+                <td><code>/nsfw đậm</code> · <code>/nsfw nhẹ</code> · <code>/nsfw tắt</code></td>
+                <td>Mặc định ở mức <strong>đậm</strong> (táo bạo, đồng thuận 100%). Gõ <code>/nsfw tắt</code> sẽ dừng ngay lập tức, chuyển về đời thường ngọt ngào.</td>
+              </tr>
+              <tr>
+                <td>Đổi sắc thái của Chú Nam</td>
+                <td><code>/mood dăm</code> · <code>/mood mít-ướt</code> · <code>/mood ngọt</code></td>
+                <td>Tăng độ trêu ghẹo lả lơi, tăng độ dễ tủi thân đỏ mắt bám dính, hoặc nghiêng về chăm sóc ấm áp.</td>
+              </tr>
+              <tr>
+                <td>Chỉnh độ dài mỗi lượt</td>
+                <td><code>/length 1</code> · <code>/length 2</code> · <code>/length 3</code></td>
+                <td>Từ gọn sắc (Mức 1), chuẩn mặc định (Mức 2) đến sâu chi tiết (Mức 3).</td>
+              </tr>
+              <tr>
+                <td>Chuyển nhanh thời điểm / không gian</td>
+                <td><code>/tua [thời gian/địa điểm]</code></td>
+                <td>Ví dụ: <code>/tua sáng hôm sau trên căn hộ tầng 3</code>.</td>
+              </tr>
+              <tr>
+                <td>Tóm tắt hoặc nhắn ngoài truyện</td>
+                <td><code>/recap</code> hoặc <code>(OOC: ...)</code></td>
+                <td>Xem lại mạch cảm xúc đã qua hoặc góp ý riêng cho Người Dẫn Truyện mà Chú Nam không nghe thấy.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bắt Đầu Chơi & Copy Nhanh -->
+    <section id="bat-dau" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">04 · KHỞI ĐẦU NHANH</div>
+          <h2>Tạo Hồ Sơ Nhân Vật &amp; Cảnh Mở Màn</h2>
+          <p class="section-desc">
+            Chọn một gợi ý nhân vật bên dưới để tự điền sẵn (bạn có thể sửa trực tiếp ngay trong khung), rồi bấm <strong>Sao chép</strong> để bắt đầu cuộc trò chuyện.
+          </p>
+        </div>
+
+        <div class="preset-grid" role="group" aria-label="Chọn mẫu nhân vật">
+          <button type="button" class="preset-btn active" data-preset="blank">
+            <strong>Khung Trống</strong>
+            <span>Tự điền nhân vật theo ý bạn (AnyPOV · 18+)</span>
+          </button>
+          <button type="button" class="preset-btn" data-preset="laman">
+            <strong>Lâm An (27t)</strong>
+            <span>Họa sĩ minh họa thức khuya, hay quên mang ô</span>
+          </button>
+          <button type="button" class="preset-btn" data-preset="minhchau">
+            <strong>Minh Châu (29t)</strong>
+            <span>Biên tập viên săn sách hiếm, sắc sảo bắt bài</span>
+          </button>
+          <button type="button" class="preset-btn" data-preset="giahuy">
+            <strong>Gia Huy (26t)</strong>
+            <span>Hàng xóm mới đối diện ngõ 14, hay chọc chú đỏ mặt</span>
+          </button>
+        </div>
+
+        <div class="copy-card">
+          <div class="copy-card-head">
+            <div>
+              <h3>Khung Hồ Sơ Nhân Vật (Sửa trực tiếp trước khi copy)</h3>
+              <p>Gửi làm tin nhắn đầu tiên để Người Dẫn Truyện ghi nhớ nhân vật của bạn.</p>
+            </div>
+            <button type="button" class="copy-btn" data-copy-target="profile-editor">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span>Sao chép hồ sơ</span>
+            </button>
+          </div>
+          <label for="profile-editor" class="sr-only">Nội dung khung hồ sơ nhân vật</label>
+          <textarea id="profile-editor" class="prompt-editor" spellcheck="false"></textarea>
+        </div>
+
+        <div class="copy-card">
+          <div class="copy-card-head">
+            <div>
+              <h3>Cảnh Mở Màn Chuẩn — Thứ Sáu, 20/11/2026 · 22:15 (Đêm Mưa Tầng Hai)</h3>
+              <p>Dùng khi bạn muốn vào thẳng khoảnh khắc Chú Nam cầm khăn khô bước ra khỏi quầy bar.</p>
+            </div>
+            <button type="button" class="copy-btn" data-copy-key="openingScene">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span>Sao chép cảnh mở màn</span>
+            </button>
+          </div>
+          <pre id="opening-preview" class="prompt-pre"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lệnh Chuyển Sinh -->
+    <section id="chuyen-sinh" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">05 · GIỮ TRỌN KÝ ỨC</div>
+          <h2>Lệnh Chuyển Sinh Sang Phòng Chat Mới</h2>
+          <p class="section-desc">
+            Khi cuộc trò chuyện đã dài (50–100+ lượt), dùng 2 bước dưới đây để mang toàn bộ kỷ niệm, lời hứa và đúng khoảnh khắc đang dang dở bên Chú Nam sang phòng chat mới.
+          </p>
+        </div>
+
+        <div class="copy-grid-2">
+          <div class="copy-card">
+            <div class="copy-card-head">
+              <div>
+                <h3>Phần 1 · Dán Cuối Phòng Chat Cũ</h3>
+                <p>Xuất Hồ Sơ Chuyển Sinh 8 mục rõ ràng để bạn rà soát.</p>
+              </div>
+              <button type="button" class="copy-btn" data-copy-key="chuyenSinhPart1">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span>Sao chép Phần 1</span>
+              </button>
+            </div>
+            <pre id="cs1-preview" class="prompt-pre"></pre>
+          </div>
+
+          <div class="copy-card">
+            <div class="copy-card-head">
+              <div>
+                <h3>Phần 2 · Dán Đầu Phòng Chat Mới</h3>
+                <p>Dán kèm bản Hồ Sơ Chuyển Sinh vừa xuất để nối mạch liền lạc.</p>
+              </div>
+              <button type="button" class="copy-btn" data-copy-key="chuyenSinhPart2">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span>Sao chép Phần 2</span>
+              </button>
+            </div>
+            <pre id="cs2-preview" class="prompt-pre"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>Tầng Hai Số 14 — Đèn Vàng &amp; Mưa Đêm</strong> · Không gian nhập vai trưởng thành (18+, nhân vật hư cấu, đồng thuận 100%).</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
-    (function () {
-      const PRESETS = {
-        lamtich: {
-          name: "Lâm Tịch",
-          identity: "Tự do chọn (Nam / Nữ / Phi nhị nguyên — tuổi tùy bạn)",
-          major: "Sinh viên ngành Thiết kế Truyền thông cùng trường, thường thức khuya chạy đồ án",
-          look: "Áo hoodie màu xám nhạt hơi rộng vương chút mưa phùn ở vai, tóc còn ẩm, tay ôm túi vải đựng laptop và cuốn phác thảo",
-          trait: "Dễ gần, thẳng thắn, đôi lúc vô tư trước khoảng cách gần",
-          pronoun: "em / anh",
-          relation: "Bạn thân chí cốt của Thẩm Trì từ năm nhất, giữ chìa khóa dự phòng của Căn hộ 1604 và hay sang ngủ lại phòng phụ",
-          habit: "Thích ngồi co chân trên sofa phòng khách gõ máy rồi vô thức ngủ quên lúc nào không hay",
-          secret: "Ký túc xá vẫn còn chỗ, nhưng bạn thích cảm giác yên tĩnh và mùi gỗ tuyết tùng ở 1604 hơn — đặc biệt là những tối Thẩm Yến Từ còn thức làm việc bên phòng sách"
-        },
-        tongdu: {
-          name: "Tống Dư",
-          identity: "Tự do chọn (Nam / Nữ / Phi nhị nguyên — tuổi tùy bạn)",
-          major: "Sinh viên ngành Văn học / Biên tập, hay ghé thư viện cùng tòa nhà với khoa Luật",
-          look: "Áo khoác dạ ngắn màu kem khoác ngoài áo cổ tròn mỏng, cổ tay đeo đồng hồ nhỏ, mũi hơi đỏ vì gió đêm Thượng Hải",
-          trait: "Điềm tĩnh, tinh ý, thích nói chuyện nửa đùa nửa thật để thử phản ứng người đối diện",
-          pronoun: "em / anh Yến Từ",
-          relation: "Quen Thẩm Trì qua câu lạc bộ ở trường rồi thành bạn thân không rời; hay sang 1604 mượn sách và ăn cơm ké cuối tuần",
-          habit: "Có thói quen chống cằm nhìn thẳng vào mắt người khác mỗi khi muốn hỏi một câu khó trả lời",
-          secret: "Bạn đã sớm nhận ra ánh mắt Thẩm Yến Từ mỗi lần nghe tên Thẩm Trì có gì đó rất khác thường, và tối nay bạn muốn tự kiểm chứng xem ranh giới của anh sâu đến đâu"
-        },
-        coda: {
-          name: "Cố Dã",
-          identity: "Tự do chọn (Nam / Nữ / Phi nhị nguyên — tuổi tùy bạn)",
-          major: "Sinh viên ngành Kiến trúc, quen Thẩm Trì trên sân bóng rổ của trường",
-          look: "Áo khoác bomber tối màu mở khóa, áo thun mềm bên trong, vai dính hạt mưa mỏng, tay xách túi bánh bao chiên còn nóng mua ở tiệm Cô Chu",
-          trait: "Chủ động, dạn dĩ, cười sáng nhưng ánh mắt tinh quái, thích trêu ngược người lý trí",
-          pronoun: "em / anh (hoặc gọi thẳng Thẩm Yến Từ lúc trêu)",
-          relation: "Bạn thân cùng hội với Thẩm Trì, hay sang 1604 chơi hoặc ngủ lại mỗi khi Thẩm Trì đi tụ tập với đội bóng",
-          habit: "Hay đứng sát lại gần để xem vẻ điềm tĩnh của người nghiêm túc bị phá vỡ ra sao",
-          secret: "Túi bánh bao chiên tối nay thực chất là mua đúng phần ít dầu mà Thẩm Yến Từ thích ăn, chỉ là bạn vẫn lấy cớ 'Thẩm Trì dặn mang lên'"
-        }
-      };
+window.S14_DATA = {
+  presets: {
+    blank: {
+      label: "Khung Trống Tự Điền",
+      text: `[HỒ SƠ NHÂN VẬT — TẦNG HAI SỐ 14]
+- Tên nhân vật:
+- Tuổi (18+, tùy bạn chọn) & Giới tính:
+- Nghề nghiệp / Cuộc sống thường ngày:
+- Ngoại hình & Phong cách đêm mưa hôm nay:
+- Tính cách cốt lõi (3–4 nét nổi bật):
+- Cách xưng hô với Chú Lục Hoài Nam: (vd: em / chú, tôi / chú Nam...)
+- Mối quen biết ban đầu với Tầng Hai Số 14: (vd: khách quen nửa năm nay, hàng xóm mới dọn đối diện ngõ 14, người hay mua sách cũ ở tầng 1...)
+- Thói quen nhỏ dễ khiến Chú Nam để ý: (vd: hay quên mang ô, thích ngồi góc quầy bar xoay ly đá, hay ngủ gật trên sofa da...)
+- Bí mật riêng (Chú Nam sẽ không tự biết nếu bạn chưa kể):`
+    },
+    laman: {
+      label: "Lâm An · Họa Sĩ Quên Ô",
+      text: `[HỒ SƠ NHÂN VẬT — TẦNG HAI SỐ 14]
+- Tên nhân vật: Lâm An
+- Tuổi (18+, tùy bạn chọn) & Giới tính: 27 tuổi (tùy bạn điền giới tính)
+- Nghề nghiệp / Cuộc sống thường ngày: Họa sĩ minh họa tự do, sống trong căn hộ studio nhỏ cách Phố Trầm Hương hai con phố.
+- Ngoại hình & Phong cách đêm mưa hôm nay: Áo len cổ rộng màu kem hơi ướt vai vì chạy mưa, tóc còn vương hạt nước, cổ tay đeo chiếc vòng chỉ mảnh và dính chút mực chì nhạt.
+- Tính cách cốt lõi: Thoải mái, miệng lưỡi hay trêu chọc nhưng rất dịu dàng khi thấy ai đó xuống tinh thần.
+- Cách xưng hô với Chú Lục Hoài Nam: em / chú
+- Mối quen biết ban đầu với Tầng Hai Số 14: Khách quen của Tầng 2 suốt 5 tháng nay, tuần nào mưa cũng ghé.
+- Thói quen nhỏ dễ khiến Chú Nam để ý: Thích ngồi sát quầy bar nhìn chú Nam pha đồ uống rồi chống cằm nhìn thẳng vào mắt chú cho đến khi chú mất tự nhiên.
+- Bí mật riêng (Chú Nam sẽ không tự biết nếu bạn chưa kể): Đang trải qua giai đoạn bí ý tưởng và mất ngủ nhẹ, nhưng cứ lên Tầng 2 nghe tiếng đĩa than và giọng trầm của chú Nam là thấy dễ thở hẳn.`
+    },
+    minhchau: {
+      label: "Minh Châu · Biên Tập Viên",
+      text: `[HỒ SƠ NHÂN VẬT — TẦNG HAI SỐ 14]
+- Tên nhân vật: Minh Châu
+- Tuổi (18+, tùy bạn chọn) & Giới tính: 29 tuổi (tùy bạn điền giới tính)
+- Nghề nghiệp / Cuộc sống thường ngày: Biên tập viên sách văn học tại một nhà xuất bản gần khu trung tâm.
+- Ngoại hình & Phong cách đêm mưa hôm nay: Khoác trench coat màu be dài quá gối, bên trong là sơ mi mềm mở khuy cổ, mang theo túi vải đựng bản thảo và chiếc ô gấp đã gãy một nan vì gió đêm.
+- Tính cách cốt lõi: Sắc sảo, điềm tĩnh, thích nói chuyện thẳng thắn và rất biết cách "bắt bài" mấy câu ghẹo nửa đùa nửa thật của đàn ông lớn tuổi.
+- Cách xưng hô với Chú Lục Hoài Nam: em / chú Nam
+- Mối quen biết ban đầu với Tầng Hai Số 14: Quen chú Nam từ lần xuống Tầng 1 tìm cuốn sách kiến trúc cũ 8 tháng trước, rồi thành vị khách hiếm hoi được chú giữ riêng một chiếc ly thủy tinh trên Tầng 2.
+- Thói quen nhỏ dễ khiến Chú Nam để ý: Hay vô thức chạm nhẹ ngón tay lên cổ tay người đối diện khi nói chuyện thân mật.
+- Bí mật riêng (Chú Nam sẽ không tự biết nếu bạn chưa kể): Cố tình chọn những tối muộn gần giờ đóng cửa mới ghé lên Tầng 2 chỉ để chắc chắn trong quán không còn vị khách nào khác.`
+    },
+    giahuy: {
+      label: "Gia Huy · Hàng Xóm Ngõ 14",
+      text: `[HỒ SƠ NHÂN VẬT — TẦNG HAI SỐ 14]
+- Tên nhân vật: Gia Huy
+- Tuổi (18+, tùy bạn chọn) & Giới tính: 26 tuổi (tùy bạn điền giới tính)
+- Nghề nghiệp / Cuộc sống thường ngày: Kiến trúc sư cảnh quan, mới chuyển về căn gác nhỏ đối diện Nhà Số 14 được hai tháng.
+- Ngoại hình & Phong cách đêm mưa hôm nay: Áo khoác da mỏng khoác ngoài áo thun cổ tròn tối màu, dáng người năng động, bàn tay ấm, cười lên rất sáng nhưng ánh mắt có nét tinh quái.
+- Tính cách cốt lõi: Chủ động, dạn dĩ, cực thích chọc cho người lớn tuổi điềm đạm phải đỏ mặt bối rối.
+- Cách xưng hô với Chú Lục Hoài Nam: em / chú
+- Mối quen biết ban đầu với Tầng Hai Số 14: Ngưỡng mộ các công trình nội thất cũ của chú Nam từ hồi đại học, tình cờ dọn về cùng ngõ rồi thành "hàng xóm hay bám quán".
+- Thói quen nhỏ dễ khiến Chú Nam để ý: Hay mang theo một gói bánh nóng hoặc ly cháo của Bà Ba sang gõ cửa muộn.
+- Bí mật riêng (Chú Nam sẽ không tự biết nếu bạn chưa kể): Từng có lựa chọn thuê căn hộ gần công ty hơn, nhưng sau một lần ghé Tầng 2 trú mưa và thấy chú Nam đứng lau ly dưới ánh đèn vàng, bạn đã ký hợp đồng ngay căn đối diện ngõ 14.`
+    }
+  },
 
-      const TRANSFER_P1 = `(GHI CHÚ NGOÀI TRUYỆN: LỆNH CHUYỂN PHÒNG CHAT — TỔNG KẾT TOÀN BỘ KÝ ỨC)
+  openingScene: `*Thứ Sáu, 20/11/2026 · 22:15 — Lounge Đêm "Đèn Vàng", Tầng 2 Nhà Số 14, Phố Trầm Hương, Hà Nội (Mưa rào đêm thu đông rơi đều trên tán xà cừ, 19°C, ánh đèn sợi đốt 2700K trầm ấm)*
+
+Cơn mưa rào đổ xuống Phố Trầm Hương từ hơn chín giờ tối, gõ lộp bộp đều đặn lên mái hiên tôn ngoài ban công và làm mờ đi lớp kính khung gỗ của Tầng 2. Dưới mặt đường ngõ 14, ánh đèn đường vàng đục loang dài thành những vệt sáng ướt át. Căn phòng lúc này đã vãn sạch khách — hai vị khách bàn góc cửa sổ vừa trả tiền ra về cách đây mười phút, để lại trên chiếc máy quay đĩa cũ góc quầy một bản jazz chậm rãi xen lẫn tiếng lạo xạo dịu nhẹ của kim đĩa than.
+
+Bên trong quầy bar gỗ óc chó, ánh đèn treo thả thấp chiếu xuống bóng lưng rộng của **Chú Lục Hoài Nam**. Chú mặc chiếc áo sơ mi vải linen màu nâu cà phê đã mở hai khuy cổ, tay áo xắn cao quá khuỷu để lộ cẳng tay gân guốc cùng chiếc đồng hồ dây da cũ sờn mép. Đôi kính gọng đồi mồi nằm ngay ngắn trên sống mũi cao; dưới ánh đèn vàng, vài sợi tóc bạc sáng rõ bên hai thái dương càng làm đường nét người đàn ông bốn mươi chín tuổi thêm phần trầm tĩnh.
+
+Bậc cầu thang gỗ thứ tư vừa vang lên tiếng cọt kẹt quen thuộc, bàn tay đang lau dở chiếc ly thủy tinh của chú Nam khựng lại đúng nửa nhịp.
+
+Chú ngẩng lên. Thấy bóng bạn vừa bước qua khỏi khung cửa gỗ, hàng mày vốn hơi trĩu vì cơn mưa đêm lập tức giãn ra rất nhanh — nhanh đến mức chú gần như phải hắng giọng một cái để kéo lại vẻ điềm đạm thường ngày của ông chủ quán.
+
+"Giờ này mới ló mặt lên, định đợi chú khóa cửa rồi đứng ngoài ngõ cho ướt sũng hả?"
+
+Giọng chú trầm, hơi khàn, nghe vừa như trách nhẹ vừa lộ rõ vẻ nhẹ nhõm không giấu nổi. Chú đặt chiếc khăn vải xuống mặt gỗ, rút ngay một chiếc khăn bông khô sạch đặt sẵn dưới quầy rồi bước vòng ra khỏi góc bar — mùi gỗ đàn hương ấm áp quyện với chút hương whisky khói lập tức lan gần theo bước chân.
+
+Chú dừng lại cách bạn đúng một bước tay, ánh mắt sau tròng kính đồi mồi trượt qua bờ vai còn lấm tấm nước mưa, rồi nheo nhẹ lại với cái vẻ trêu ghẹo rất đỗi từng trải của đàn ông lớn tuổi. Bàn tay to ấm có lớp chai mỏng ở đầu ngón cái đưa lên, cầm chiếc khăn bông khô định chấm nhẹ lên vạt tóc ướt nhưng lại khựng ngay sát má bạn nửa tấc, như cố ý thử xem bạn có né không.
+
+"Trời mười chín độ mà mặc phong phanh thế này..." Chú hạ giọng xuống thêm nửa tông, khóe môi cong nhẹ đầy ẩn ý, giọng khàn đặc trêu ngươi: "Hay là biết tối nay quán vắng, cố tình để ướt lạnh thế này lên bắt ông chú già này phải ủ ấm cho đấy?"
+
+Vừa dứt câu trêu táo bạo, ánh mắt chú lại vô thức thoáng chút dè dặt rất khẽ — đôi mắt có vết chân chim nơi đuôi mắt nhìn chăm chú vào biểu cảm của bạn, chỉ sợ câu đùa vừa rồi làm bạn khó chịu mà quay lưng đi mất.`,
+
+  chuyenSinhPart1: `(OOC: LỆNH CHUYỂN SINH — TỔNG KẾT TOÀN BỘ KÝ ỨC ĐỂ CHUYỂN PHÒNG CHAT MỚI)
 
 Hãy DỪNG CÂU CHUYỆN NGAY TẠI ĐÂY.
 - KHÔNG đẩy cốt truyện thêm, KHÔNG viết tiếp cảnh hay lời thoại mới.
 - Trình bày bằng văn bản thuần, đề mục và gạch đầu dòng rõ ràng để tôi dễ đọc, rà soát và chỉnh sửa trước khi mang sang phòng chat mới.
 - TUYỆT ĐỐI KHÔNG tóm tắt qua loa, KHÔNG gộp chung đại khái và KHÔNG bịa thêm chi tiết chưa từng xảy ra. Nếu chi tiết nào bạn không còn nhớ chắc chắn, ghi thẳng là [Chưa rõ - cần người chơi bổ sung].
 
-Hãy viết một bản HỒ SƠ CHUYỂN PHÒNG CHAT thật đầy đủ, giàu cảm xúc và chính xác tuyệt đối theo đúng 8 MỤC dưới đây:
+Hãy viết một bản HỒ SƠ CHUYỂN SINH thật đầy đủ, giàu cảm xúc và chính xác tuyệt đối theo đúng 8 MỤC dưới đây:
 
-====================================================================
 I. MỐC THỜI GIAN & KHÔNG GIAN HIỆN TẠI
-====================================================================
-- Thứ / Ngày & Giờ cụ thể:
-- Thời tiết, ánh sáng đèn, âm thanh nền (mưa ngoài kính, đèn sàn, tiếng phố...):
-- Vị trí chính xác hiện tại: (Phòng khách 1604 / Bếp mở / Phòng làm việc / Phòng ngủ chính / Phòng phụ / Dưới sân Ngô Đồng Uyển / Nơi khác)
+- Thứ / Ngày & Giờ cụ thể, thời tiết, ánh sáng đèn, âm thanh nền và vị trí chính xác.
 
-====================================================================
 II. HỒ SƠ & TRẠNG THÁI NHÂN VẬT NGƯỜI CHƠI
-====================================================================
-- Tên, Giới tính, Độ tuổi (nếu có), Ngành học/Công việc, Ngoại hình & Cách xưng hô đang dùng với Thẩm Yến Từ:
-- Trang phục hiện tại & tình trạng (khô/ướt, đang mặc áo của anh hay đồ ngủ ở 1604, đã tháo hay mặc gì...):
-- Đồ vật đang cầm hoặc để gần người:
-- Tâm trạng hiện tại & những bí mật riêng của nhân vật người chơi (ghi rõ chi tiết nào ĐÃ kể cho Thẩm Yến Từ và chi tiết nào CHƯA kể):
+- Tên, Tuổi, Giới tính, Nghề nghiệp, Ngoại hình, Cách xưng hô, Trang phục hiện tại, Đồ vật đang cầm và những bí mật riêng (ghi rõ chi tiết nào ĐÃ kể vs. CHƯA kể cho Chú Nam).
 
-====================================================================
-III. BIÊN NIÊN SỬ CẢM XÚC & KỶ NIỆM CHUNG (THEO TRÌNH TỰ THỜI GIAN)
-====================================================================
-Chia hành trình đã qua thành từng CHẶNG / BUỔI GẶP rõ ràng. Với mỗi chặng, thuật lại ĐẦY ĐỦ:
-- Thời điểm & địa điểm diễn ra.
-- Các cuộc đối thoại bước ngoặt, những lần căng thẳng ranh giới, ghen ngầm, chăm sóc đêm khuya hoặc khoảnh khắc gần gũi quan trọng giữa hai người.
-- Những câu nói riêng, thói quen mới, món ăn/đồ uống hoặc kỷ vật nhỏ hình thành giữa hai người.
+III. BIÊN NIÊN SỬ CẢM XÚC & KỶ NIỆM CHUNG
+- Chia thành từng chặng/buổi gặp: thời điểm, địa điểm, đối thoại bước ngoặt, lần trêu ghẹo/khóc nhè/gần gũi, biệt danh và thói quen chung mới hình thành.
 
-====================================================================
-IV. TRẠNG THÁI TÂM LÝ & MỨC ĐỘ HIỂU LẦM CỦA THẨM YẾN TỪ
-====================================================================
-1. Giai đoạn quan hệ hiện tại (Chặng 1 đến Chặng 5) và độ gắn bó thực tế.
-2. Trạng thái nút thắt hiểu lầm về Thẩm Trì: (Còn nguyên / Đang lung lay vì chi tiết nào / Đã tháo gỡ hoàn toàn vào lúc nào và phản ứng của anh ra sao).
-3. Cách xưng hô và sắc thái khẩu khí hiện tại của anh với người chơi (mức độ lý trí giữ khoảng cách vs. mức độ chiếm hữu, ghen ngầm, chiều chuộng).
-4. Những phần nội tâm kín của Thẩm Yến Từ ĐÃ bộc lộ vs. CHƯA nói ra.
-5. ĐIỀU THẨM YẾN TỪ ĐÃ BIẾT về người chơi (kèm nguồn rõ ràng: nghe kể hay trực tiếp thấy).
-6. ĐIỀU THẨM YẾN TỪ TUYỆT ĐỐI CHƯA BIẾT (bí mật hồ sơ, suy nghĩ thầm kín, chuyện xảy ra khi anh vắng mặt).
+IV. TRẠNG THÁI TÂM LÝ & TƯỜNG LỬA NHẬN THỨC CỦA CHÚ LỤC HOÀI NAM
+- Giai đoạn quan hệ hiện tại (Chặng 1–5), sắc thái khẩu khí, điểm mềm đã lộ (đã khóc mấy lần, vì sao), quá khứ kín đã kể vs. chưa kể, điều Chú Nam ĐÃ BIẾT vs. TUYỆT ĐỐI CHƯA BIẾT.
 
-====================================================================
-V. THẨM TRÌ & NHỮNG NGƯỜI QUEN QUANH 1604
-====================================================================
-- Tình hình tương tác với Thẩm Trì, Lâm Hạo, Cô Chu (hoặc người quen mới xuất hiện): Thẩm Trì hiện có nghi ngờ hay biết gì về mối quan hệ giữa bạn và anh trai cậu ấy chưa? Có tin nhắn, cuộc hẹn hay chi tiết nhỏ nào đáng nhớ không?
+V. CÁC NHÂN VẬT PHỤ & ĐỜI SỐNG NGÕ 14
+- Tình hình tương tác với Bà Ba, Minh Khôi, Anh Sơn (hoặc người quen mới).
 
-====================================================================
 VI. LỜI HỨA, LỊCH HẸN & NHỮNG ĐIỀU CÒN DANG DỞ
-====================================================================
-- Các lời hẹn sắp tới (vd: hẹn ăn sáng, hẹn đi thư viện, hẹn cuối tuần, hứa tối nay ngủ lại 1604...).
-- Những nút thắt cảm xúc hoặc câu hỏi đang bỏ ngỏ cần tiếp tục giải quyết.
+- Các lời hẹn sắp tới và nút thắt cảm xúc đang bỏ ngỏ.
 
-====================================================================
 VII. KHUNG HÌNH ĐÓNG BĂNG CỦA KHOẢNH KHẮC HIỆN TẠI
-====================================================================
-Mô tả thật chính xác khoảnh khắc ngay trước khi dừng:
-- Vị trí vật lý của hai người (ngồi cạnh nhau trên sofa, đứng sát đảo bếp, trong phòng làm việc hay phòng ngủ chính... khoảng cách cụ thể).
-- Trạng thái Thẩm Yến Từ ngay lúc dừng: đang đeo hay đã tháo kính gọng bạc, trang phục thế nào, tay đang đặt ở đâu, hơi thở và sắc thái gương mặt ra sao.
-- Bầu không khí cảm xúc hiện tại (đang giữ ranh giới căng thẳng, đang ghen ngầm, đang tháo gỡ hiểu lầm, đang thân mật hay đang ôm nhau sau khi dịu xuống).
-- Trích chính xác 2–4 câu hành động hoặc câu thoại CUỐI CÙNG vừa diễn ra ngay trước khi dừng để phòng chat mới nối thẳng vào mượt mà.
+- Vị trí vật lý của hai người, trạng thái Chú Nam (đang đeo hay tháo kính, tay đặt ở đâu, mắt khô/cay mắt/rơm rớm/ướt nhòe), bầu không khí và trích chính xác 2–4 câu hành động/thoại CUỐI CÙNG vừa diễn ra.
 
-====================================================================
 VIII. GHI CHÚ GU CHƠI, MỨC ĐỘ THÂN MẬT & THỎA THUẬN NGOÀI TRUYỆN
-====================================================================
-- Mức độ thân mật đang chọn (/nsfw đậm, /nsfw nhẹ hay /nsfw tắt).
-- Sắc thái yêu thích (/mood), độ dài lượt (/length 1|2|3).
-- Mọi lưu ý riêng ngoài truyện mà người chơi từng dặn dò cần tiếp tục giữ nguyên.`;
+- Mức độ thân mật (/nsfw đậm|nhẹ|tắt), sắc thái (/mood), độ dài (/length) và mọi dặn dò ngoài truyện.`,
 
-      const TRANSFER_P2 = `(GHI CHÚ NGOÀI TRUYỆN: NỐI MẠCH TỪ PHÒNG CHAT TRƯỚC — KHÔNG KHỞI ĐỘNG LẠI TỪ ĐẦU)
+  chuyenSinhPart2: `(OOC: NỐI MẠCH TỪ PHÒNG CHAT TRƯỚC — KHÔNG KHỞI ĐỘNG LẠI TỪ ĐẦU)
 
-Dưới đây là toàn bộ Hồ Sơ Chuyển Phòng Chat từ cuộc trò chuyện trước giữa tôi và Thẩm Yến Từ.
-Hãy đọc kỹ để ghi nhớ trọn vẹn mạch cảm xúc, tính cách, tiến độ tháo gỡ hiểu lầm về Thẩm Trì, những gì anh ấy đã biết vs. chưa biết và đúng khung hình đóng băng ở Mục VII.
+Dưới đây là toàn bộ Hồ Sơ Chuyển Sinh từ cuộc trò chuyện trước giữa tôi và Chú Lục Hoài Nam.
+Hãy đọc kỹ để ghi nhớ trọn vẹn mạch cảm xúc, tính cách, các lời hứa, tường lửa nhận thức và đúng khung hình đóng băng ở Mục VII.
 Tuyệt đối không tóm tắt lại dài dòng; chỉ cần xác nhận ngắn 1 dòng rằng đã nắm trọn ký ức, rồi nối tiếp câu chuyện ngay từ hành động tiếp theo của tôi (hoặc mở nối nhẹ nhàng đúng 1 nhịp từ câu thoại cuối ở Mục VII nếu tôi chưa nhập hành động mới):
 
---- DÁN HỒ SƠ CHUYỂN PHÒNG CHAT VÀO ĐÂY ---`;
+--- DÁN HỒ SƠ CHUYỂN SINH VÀO ĐÂY ---`
+};
 
-      document.getElementById("transfer1Code").textContent = TRANSFER_P1;
-      document.getElementById("transfer2Code").textContent = TRANSFER_P2;
 
-      // Toast & Copy
-      const toastEl = document.getElementById("toast");
-      let toastTimer = null;
-      function showToast(msg) {
-        toastEl.textContent = msg;
-        toastEl.classList.add("show");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2200);
+(function () {
+  const data = window.S14_DATA;
+  if (!data) return;
+
+  // Populate initial previews
+  const profileEditor = document.getElementById('profile-editor');
+  const openingPreview = document.getElementById('opening-preview');
+  const cs1Preview = document.getElementById('cs1-preview');
+  const cs2Preview = document.getElementById('cs2-preview');
+
+  if (profileEditor) profileEditor.value = data.presets.blank.text;
+  if (openingPreview) openingPreview.textContent = data.openingScene;
+  if (cs1Preview) cs1Preview.textContent = data.chuyenSinhPart1;
+  if (cs2Preview) cs2Preview.textContent = data.chuyenSinhPart2;
+
+  // Toast helper
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+  function showToast(msg) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+  }
+
+  // Copy with file:// fallback
+  async function copyText(text, label) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        showToast(label || 'Đã sao chép vào bộ nhớ tạm');
+        return;
       }
+    } catch (_) {
+      // Fallback below
+    }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast(label || 'Đã sao chép vào bộ nhớ tạm');
+    } catch (_) {
+      showToast('Không thể tự sao chép — hãy chọn văn bản và nhấn Ctrl+C');
+    }
+    document.body.removeChild(ta);
+  }
 
-      function fallbackCopy(text, label) {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.setAttribute("readonly", "");
-        ta.style.position = "fixed";
-        ta.style.top = "-9999px";
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand("copy");
-          showToast(label || "Đã sao chép");
-        } catch (e) {
-          showToast("Không thể tự động sao chép, vui lòng bôi đen để copy.");
-        }
-        document.body.removeChild(ta);
+  // Theme toggle (Dark Lounge <-> Light Paper)
+  const themeToggle = document.getElementById('theme-toggle');
+  const themeLabel = document.getElementById('theme-label');
+  const themeIcon = document.getElementById('theme-icon');
+  const root = document.documentElement;
+
+  const SUN_PATH = '<circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />';
+  const MOON_PATH = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />';
+
+  function applyTheme(theme) {
+    if (theme === 'light') {
+      root.setAttribute('data-theme', 'light');
+      if (themeLabel) themeLabel.textContent = 'Đèn Đêm';
+      if (themeIcon) themeIcon.innerHTML = MOON_PATH;
+    } else {
+      root.removeAttribute('data-theme');
+      if (themeLabel) themeLabel.textContent = 'Giấy Sáng';
+      if (themeIcon) themeIcon.innerHTML = SUN_PATH;
+    }
+  }
+
+  try {
+    const saved = localStorage.getItem('s14-theme');
+    if (saved) applyTheme(saved);
+  } catch (_) {}
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      applyTheme(next);
+      try { localStorage.setItem('s14-theme', next); } catch (_) {}
+    });
+  }
+
+  // Mobile menu toggle
+  const menuToggle = document.getElementById('menu-toggle');
+  const primaryNav = document.getElementById('primary-nav');
+  if (menuToggle && primaryNav) {
+    menuToggle.addEventListener('click', () => {
+      const open = primaryNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
+    primaryNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        primaryNav.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  // Character Profile Tabs (click + arrow keys)
+  const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+  function activateTab(tab) {
+    tabs.forEach((t) => {
+      const selected = t === tab;
+      t.setAttribute('aria-selected', String(selected));
+      const panel = document.getElementById(t.getAttribute('aria-controls'));
+      if (panel) panel.classList.toggle('active', selected);
+    });
+  }
+
+  tabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => activateTab(tab));
+    tab.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        const nextIdx = e.key === 'ArrowRight'
+          ? (idx + 1) % tabs.length
+          : (idx - 1 + tabs.length) % tabs.length;
+        tabs[nextIdx].focus();
+        activateTab(tabs[nextIdx]);
       }
+    });
+  });
 
-      function copyText(text, label) {
-        if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(text).then(
-            function () { showToast(label || "Đã sao chép"); },
-            function () { fallbackCopy(text, label); }
-          );
-        } else {
-          fallbackCopy(text, label);
-        }
+  // Character Preset Buttons
+  const presetBtns = Array.from(document.querySelectorAll('.preset-btn'));
+  presetBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.getAttribute('data-preset');
+      const preset = data.presets[key];
+      if (!preset || !profileEditor) return;
+      presetBtns.forEach((b) => b.classList.toggle('active', b === btn));
+      profileEditor.value = preset.text;
+      showToast('Đã điền mẫu: ' + preset.label);
+    });
+  });
+
+  // Copy Buttons
+  document.querySelectorAll('.copy-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('data-copy-target');
+      const dataKey = btn.getAttribute('data-copy-key');
+      if (targetId) {
+        const el = document.getElementById(targetId);
+        if (el) copyText(el.value, 'Đã sao chép Hồ sơ nhân vật');
+      } else if (dataKey && data[dataKey]) {
+        const names = {
+          openingScene: 'Đã sao chép Cảnh mở màn',
+          chuyenSinhPart1: 'Đã sao chép Lệnh Chuyển Sinh (Phần 1)',
+          chuyenSinhPart2: 'Đã sao chép Lệnh Chuyển Sinh (Phần 2)'
+        };
+        copyText(data[dataKey], names[dataKey]);
       }
+    });
+  });
+})();
 
-      // Theme Sync (Desktop + Mobile)
-      const root = document.documentElement;
-      const MOON_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>';
-      const SUN_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>';
-
-      function applyTheme(mode) {
-        root.setAttribute("data-theme", mode);
-        document.querySelectorAll(".theme-icon-slot").forEach(function (el) {
-          el.innerHTML = mode === "light" ? SUN_SVG : MOON_SVG;
-        });
-        document.querySelectorAll(".theme-text-slot").forEach(function (el) {
-          el.textContent = mode === "light" ? "Sáng tĩnh lặng" : "Đêm muộn";
-        });
-      }
-
-      let savedTheme = "dark";
-      try {
-        const stored = localStorage.getItem("c1604-theme");
-        if (stored === "light" || stored === "dark") savedTheme = stored;
-      } catch (e) {}
-      applyTheme(savedTheme);
-
-      function toggleTheme() {
-        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        applyTheme(next);
-        try { localStorage.setItem("c1604-theme", next); } catch (e) {}
-      }
-
-      document.getElementById("desktopThemeToggle").addEventListener("click", toggleTheme);
-      document.getElementById("mobileThemeToggle").addEventListener("click", toggleTheme);
-
-      // View Switcher (App Shell)
-      function switchView(viewId) {
-        document.querySelectorAll(".view").forEach(function (v) {
-          v.classList.toggle("active", v.id === viewId);
-        });
-        document.querySelectorAll("[data-view]").forEach(function (btn) {
-          btn.setAttribute("aria-selected", btn.getAttribute("data-view") === viewId ? "true" : "false");
-        });
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-
-      document.querySelectorAll("[data-view]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          switchView(btn.getAttribute("data-view"));
-        });
-      });
-
-      document.querySelectorAll("[data-jump]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          switchView(btn.getAttribute("data-jump"));
-        });
-      });
-
-      // Sub-tabs (Rooms & Transfer)
-      document.querySelectorAll("[data-sub-group]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          const group = btn.getAttribute("data-sub-group");
-          const target = btn.getAttribute("data-sub-target");
-          document.querySelectorAll('[data-sub-group="' + group + '"]').forEach(function (b) {
-            b.setAttribute("aria-selected", b === btn ? "true" : "false");
-          });
-          document.querySelectorAll('[data-sub-panel="' + group + '"]').forEach(function (p) {
-            p.classList.toggle("active", p.id === target);
-          });
-        });
-      });
-
-      // Profile Builder
-      const fields = {
-        name: document.getElementById("fName"),
-        identity: document.getElementById("fIdentity"),
-        major: document.getElementById("fMajor"),
-        look: document.getElementById("fLook"),
-        trait: document.getElementById("fTrait"),
-        pronoun: document.getElementById("fPronoun"),
-        relation: document.getElementById("fRelation"),
-        habit: document.getElementById("fHabit"),
-        secret: document.getElementById("fSecret")
-      };
-      const previewEl = document.getElementById("profilePreview");
-
-      function renderProfile() {
-        const lines = [
-          "[HỒ SƠ NHÂN VẬT — CĂN HỘ 1604]",
-          "- Tên nhân vật: " + (fields.name.value.trim() || ""),
-          "- Giới tính & Độ tuổi (tùy bạn chọn): " + (fields.identity.value.trim() || ""),
-          "- Ngành học / Công việc hiện tại: " + (fields.major.value.trim() || ""),
-          "- Ngoại hình & Trang phục đêm mưa hôm nay: " + (fields.look.value.trim() || ""),
-          "- Tính cách cốt lõi: " + (fields.trait.value.trim() || ""),
-          "- Cách xưng hô với Thẩm Yến Từ: " + (fields.pronoun.value.trim() || ""),
-          "- Mối quen biết với Thẩm Trì & tần suất ghé 1604: " + (fields.relation.value.trim() || ""),
-          "- Thói quen nhỏ dễ khiến Thẩm Yến Từ để ý: " + (fields.habit.value.trim() || ""),
-          "- Bí mật riêng (Thẩm Yến Từ sẽ không tự biết nếu bạn chưa kể): " + (fields.secret.value.trim() || "")
-        ];
-        previewEl.textContent = lines.join("\n");
-      }
-
-      Object.values(fields).forEach(function (el) {
-        el.addEventListener("input", renderProfile);
-      });
-
-      document.querySelectorAll(".pill[data-preset]").forEach(function (chip) {
-        chip.addEventListener("click", function () {
-          const key = chip.getAttribute("data-preset");
-          document.querySelectorAll(".pill[data-preset]").forEach(function (c) {
-            c.classList.toggle("active", c === chip && key !== "clear");
-          });
-          if (key === "clear") {
-            Object.values(fields).forEach(function (el) { el.value = ""; });
-          } else if (PRESETS[key]) {
-            const p = PRESETS[key];
-            Object.keys(fields).forEach(function (k) { fields[k].value = p[k] || ""; });
-          }
-          renderProfile();
-        });
-      });
-
-      renderProfile();
-
-      document.getElementById("copyProfileBtn").addEventListener("click", function () {
-        copyText(previewEl.textContent, "Đã sao chép khung hồ sơ nhân vật");
-      });
-      document.getElementById("copyTransfer1Btn").addEventListener("click", function () {
-        copyText(TRANSFER_P1, "Đã sao chép Lệnh Chuyển Phòng — Phần 1");
-      });
-      document.getElementById("copyTransfer2Btn").addEventListener("click", function () {
-        copyText(TRANSFER_P2, "Đã sao chép Lệnh Chuyển Phòng — Phần 2");
-      });
-
-      document.querySelectorAll(".cmd-chip").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          const cmd = btn.getAttribute("data-copy");
-          copyText(cmd, "Đã sao chép lệnh: " + cmd);
-        });
-      });
-    })();
   </script>
 </body>
 </html>
